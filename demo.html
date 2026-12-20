@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10% Rake Preflop Trainer Pro</title>
+    <style>
+        /* Base Styles replacing Tailwind */
+        body { margin: 0; padding: 1rem; font-family: sans-serif; background-color: #0f172a; color: #f1f5f9; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; }
+        * { box-sizing: border-box; }
+        .hidden { display: none !important; }
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .font-bold { font-weight: 700; }
+        .font-extrabold { font-weight: 800; }
+        .font-black { font-weight: 900; }
+        .text-sm { font-size: 0.875rem; }
+        .text-xs { font-size: 0.75rem; }
+        .text-xl { font-size: 1.25rem; }
+        .text-2xl { font-size: 1.5rem; }
+        .text-3xl { font-size: 1.875rem; }
+        .mt-1 { margin-top: 0.25rem; } .mt-2 { margin-top: 0.5rem; } .mt-4 { margin-top: 1rem; } .mt-6 { margin-top: 1.5rem; }
+        .mb-1 { margin-bottom: 0.25rem; } .mb-2 { margin-bottom: 0.5rem; } .mb-3 { margin-bottom: 0.75rem; } .mb-4 { margin-bottom: 1rem; } .mb-6 { margin-bottom: 1.5rem; }
+        .pb-3 { padding-bottom: 0.75rem; } .pt-4 { padding-top: 1rem; }
+        .p-4 { padding: 1rem; } .p-5 { padding: 1.25rem; } .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; } .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; } .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; } .py-4 { padding-top: 1rem; padding-bottom: 1rem; } .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+        .w-full { width: 100%; } .max-w-lg { max-width: 32rem; } .max-w-md { max-width: 28rem; }
+        .flex { display: flex; } .flex-col { flex-direction: column; } .justify-between { justify-content: space-between; } .justify-center { justify-content: center; } .items-center { align-items: center; }
+        .space-x-6 > * + * { margin-left: 1.5rem; }
+        .grid { display: grid; } .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gap-2 { gap: 0.5rem; } .gap-4 { gap: 1rem; }
+        .rounded { border-radius: 0.25rem; } .rounded-lg { border-radius: 0.5rem; } .rounded-xl { border-radius: 0.75rem; } .rounded-2xl { border-radius: 1rem; } .rounded-full { border-radius: 9999px; }
+        .shadow-md { box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); } .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); } .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); } .shadow-inner { box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06); }
+        .border { border-width: 1px; border-style: solid; } .border-t { border-top-width: 1px; border-top-style: solid; } .border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+        .bg-slate-900 { background-color: #0f172a; } .bg-slate-800 { background-color: #1e293b; } .bg-slate-700 { background-color: #334155; } .bg-indigo-600 { background-color: #4f46e5; } .bg-blue-600 { background-color: #2563eb; } .bg-emerald-600 { background-color: #059669; }
+        .text-white { color: #ffffff; } .text-slate-100 { color: #f1f5f9; } .text-slate-300 { color: #cbd5e1; } .text-slate-400 { color: #94a3b8; } .text-emerald-400 { color: #34d399; } .text-emerald-500 { color: #10b981; } .text-blue-400 { color: #60a5fa; } .text-red-400 { color: #f87171; }
+        .border-slate-700 { border-color: #334155; } .border-slate-600 { border-color: #475569; } .border-emerald-500 { border-color: #10b981; } .border-indigo-400 { border-color: #818cf8; } .border-red-500 { border-color: #ef4444; } .border-red-700 { border-color: #b91c1c; }
+        .opacity-90 { opacity: 0.9; }
+        .tracking-tight { letter-spacing: -0.025em; } .tracking-widest { letter-spacing: 0.1em; } .uppercase { text-transform: uppercase; }
+        .overflow-hidden { overflow: hidden; }
+        button { cursor: pointer; border: none; outline: none; } button:hover { opacity: 0.8; }
+        select { -webkit-appearance: none; -moz-appearance: none; appearance: none; }
+        
+        .gradient-text {
+            background: linear-gradient(to right, #60a5fa, #34d399);
+            -webkit-background-clip: text; color: transparent; background-clip: text;
+        }
+
+        /* Modals */
+        .fixed { position: fixed; } .inset-0 { top: 0; right: 0; bottom: 0; left: 0; } .z-50 { z-index: 50; }
+        .bg-black-80 { background-color: rgba(0, 0, 0, 0.8); }
+        .absolute { position: absolute; } .top-4 { top: 1rem; } .right-4 { right: 1rem; }
+
+        /* Custom Colors & Components */
+        .playing-card { width: 90px; height: 130px; background-color: white; border-radius: 0.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.2); display: flex; flex-direction: column; justify-content: space-between; padding: 0.5rem; font-weight: 800; font-size: 1.5rem; user-select: none; position: relative; color: #111;}
+        .suit-red { color: #ef4444; } .suit-black { color: #1f2937; }
+        .card-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 3rem; opacity: 0.2; }
+        .card-bottom { transform: rotate(180deg); display: flex; flex-direction: column; align-items: flex-start; }
+        .card-top { display: flex; flex-direction: column; align-items: flex-start; }
+        .suit-icon { font-size: 1.2rem; line-height: 1; }
+        
+        /* Custom Colors & Components 内の該当行を修正 */
+        .color-raise { background-color: #dc2626; }
+        .color-call { background-color: #a8e6cf; }
+        .color-fold { background-color: #3b82f6; }
+        .text-raise { color: #ffffff; } .text-call { color: #a8e6cf; }
+
+        .range-grid { display: grid; grid-template-columns: repeat(13, 1fr); gap: 1px; background-color: #1f2937; border: 1px solid #374151; padding: 2px; border-radius: 0.5rem; }
+        .grid-cell { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: bold; color: #111; cursor: pointer; position: relative; }
+        .grid-cell:hover { opacity: 0.8; }
+        .tooltip { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); background: #111; color: #fff; padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 10; }
+        .grid-cell:hover .tooltip { opacity: 1; }
+        /* タブUIとスマホ向けスタイル */
+        .tab-container { display: flex; border-bottom: 1px solid #334155; background-color: rgba(30, 41, 59, 0.8); }
+        .tab-btn { flex: 1; padding: 0.75rem; text-align: center; color: #94a3b8; font-weight: bold; font-size: 0.875rem; background: transparent; transition: 0.2s; border-bottom: 2px solid transparent; }
+        .tab-btn.active { color: #34d399; border-bottom-color: #34d399; background: rgba(52, 211, 153, 0.1); }
+        .section { display: none; }
+        .section.active { display: block; }
+
+        .mistake-table { width: 100%; text-align: left; border-collapse: collapse; font-size: 0.875rem; }
+        .mistake-table th, .mistake-table td { padding: 0.75rem 0.5rem; border-bottom: 1px solid #475569; }
+        .mistake-table th { color: #94a3b8; font-size: 0.75rem; text-transform: uppercase; }
+
+        @media (max-width: 480px) {
+            body { padding: 0.5rem; }
+            .playing-card { width: 75px; height: 110px; font-size: 1.2rem; }
+            .card-center { font-size: 2.5rem; }
+            .p-5 { padding: 1rem; }
+            .text-xl { font-size: 1.1rem; }
+            .text-2xl { font-size: 1.25rem; }
+            #ui-controls button { padding-top: 0.75rem; padding-bottom: 0.75rem; font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-slate-800 rounded-2xl shadow-2xl w-full max-w-lg border border-slate-700 flex flex-col overflow-hidden">
+        
+        <!-- Header & Nav -->
+        <div class="p-5 border-b border-slate-700 bg-slate-800 flex justify-between items-center" style="background-color: rgba(30, 41, 59, 0.5);">
+            <div>
+                <h1 class="text-2xl font-extrabold tracking-tight gradient-text">Trainer Pro</h1>
+                <p class="text-emerald-500 text-xs font-semibold mt-1">10% Rake Optimized</p>
+            </div>
+            <button onclick="toggleDataModal()" class="text-slate-400 text-sm bg-slate-700 px-3 py-1 rounded">
+                ⚙️ Data Sync
+            </button>
+        </div>
+
+        <div class="tab-container">
+            <button class="tab-btn active" onclick="switchTab('quiz', this)">🎲 Quiz</button>
+            <button class="tab-btn" onclick="switchTab('chart', this)">📊 Range</button>
+            <button class="tab-btn" onclick="switchTab('review', this)">🧠 Review</button>
+            <button class="tab-btn" onclick="switchTab('play', this)">⚔️ Play AI</button>
+            <button class="tab-btn" onclick="switchTab('stats', this)">📈 Stats</button>
+        </div>
+
+        <div id="stats-section" class="section p-5 pt-2">
+            <h2 class="text-xl font-bold mb-4 text-emerald-400">PostFlop Stats</h2>
+            
+            <!-- 絞り込み用プルダウン -->
+            <div class="flex space-x-4 mb-4">
+                <select id="stats-street-select" onchange="renderStatsTable()" class="bg-slate-800 text-sm font-bold text-emerald-400 border border-emerald-500 rounded p-2 outline-none w-1/2">
+                    <option value="Flop">Flop</option>
+                    <option value="Turn">Turn</option>
+                    <option value="River">River</option>
+                </select>
+                <select id="stats-pos-select" onchange="renderStatsTable()" class="bg-slate-800 text-sm font-bold text-blue-400 border border-blue-500 rounded p-2 outline-none w-1/2">
+                    <option value="IP">IP (BTN / CO / HJ)</option>
+                    <option value="OOP">OOP (Others)</option>
+                </select>
+            </div>
+
+            <!-- 横スクロール(overflow-x-auto)を削除し、テーブルの固定幅(min-width)を削除 -->
+            <div class="bg-slate-900 rounded-lg border border-slate-700 p-2">
+                <table class="mistake-table w-full">
+                    <thead>
+                        <tr>
+                            <th>Board /<br>Feature</th>
+                            <th>Check</th>
+                            <th>Call</th>
+                            <!-- Bet/Raiseを2段に修正 -->
+                            <th>Bet /<br>Raise</th>
+                            <th>Fold</th>
+                            <th>Samples</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stats-list-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ▼ セクション1: クイズ画面 ▼ -->
+        <div id="quiz-section" class="section active p-5 pt-2">
+            <div class="bg-slate-900 rounded-xl p-4 mb-4 shadow-inner border border-slate-700" style="border-color: rgba(51, 65, 85, 0.5);">
+                <!-- 自分のポジション表示 -->
+                <div class="text-center mb-4 border-b border-slate-700 pb-3">
+                    <span class="text-xs text-slate-400 uppercase tracking-widest font-bold">Your Position</span>
+                    <div id="current-pos-label" class="text-4xl font-black text-white mt-1 drop-shadow-md">BTN</div>
+                </div>
+
+                <!-- シナリオ・ポジション選択 -->
+                <div class="mb-3 flex justify-between items-center">
+                    <span class="text-xs text-slate-400 uppercase tracking-widest font-bold">Scenario</span>
+                    <select id="scenario-select" class="bg-slate-800 text-sm font-bold text-emerald-400 tracking-wide border border-emerald-500 rounded outline-none p-1" style="border-color: rgba(16, 185, 129, 0.5);">
+                        <option value="random">🎲 Random All</option>
+                        <option value="open">Open (RFI)</option>
+                        <option value="open_2_5">Open (2.5BB No-Rake)</option>
+                        <option value="3bet">3-Bet (vs 5BB Open)</option>
+                        <option value="3bet_2_5">Defend (vs 2.5BB Open)</option>
+                        <option value="3bet_norake">3-Bet (No-Rake vs 2.5BB)</option>
+                        <option value="mistakes">🧠 Review Mistakes</option>
+                    </select>
+                </div>
+                <div class="flex justify-between items-center">
+                    <div>
+                        <select id="position-select" class="bg-slate-800 text-sm font-bold text-white tracking-wide border border-slate-600 rounded outline-none p-1 max-w-[140px]"></select>
+                    </div>
+                    <div class="text-right">
+                        <span id="ui-action-to-you" class="text-sm font-bold text-blue-400">Folded</span>
+                    </div>
+                </div>
+<!-- 
+                <div id="ui-previous-mistake" class="hidden mt-2 p-2 bg-slate-800 rounded border border-red-500 text-center">
+                    <span class="text-xs text-slate-400 font-bold">前回間違えたアクション: </span>
+                    <span id="ui-prev-action" class="text-sm font-black text-red-400"></span>
+                </div> -->
+            </div>
+
+            <!-- Cards Display -->
+            <div class="flex justify-center space-x-6 mb-6" style="min-height: 130px;" id="ui-cards-container"></div>
+
+            <!-- Feedback Area -->
+            <div id="ui-feedback" class="hidden rounded-xl p-5 mb-4 text-center shadow-lg border border-slate-700">
+                <h2 id="feedback-title" class="text-xl font-bold mb-2"></h2>
+                <div class="w-full bg-slate-700 rounded-full flex overflow-hidden border border-slate-600 mb-2" style="height: 1.5rem;">
+                    <div id="bar-raise" class="color-raise flex items-center justify-center text-xs font-bold text-slate-900" style="width: 0%; transition: width 0.5s;"></div>
+                    <div id="bar-call" class="color-call flex items-center justify-center text-xs font-bold text-slate-900" style="width: 0%; transition: width 0.5s;"></div>
+                    <div id="bar-fold" class="color-fold flex items-center justify-center text-xs font-bold text-white" style="width: 0%; transition: width 0.5s;"></div>
+                </div>
+                <p id="feedback-message" class="text-sm opacity-90 mb-4"></p>
+                <!-- チャートタブへ飛ぶボタンに変更 -->
+                <button onclick="openChartForCurrentPos()" class="w-full bg-slate-800 border border-slate-600 text-slate-300 py-2 rounded-lg text-sm mb-2">
+                    📊 View Range Chart for this Position
+                </button>
+            </div>
+
+            <!-- Action Controls -->
+            <div id="ui-controls" class="grid grid-cols-3 gap-2 mb-2">
+                <button onclick="handleAction('fold')" class="color-fold text-white py-4 rounded-xl font-bold text-lg shadow-md">Fold</button>
+                <button id="btn-call" onclick="handleAction('call')" class="color-call text-slate-900 py-4 rounded-xl font-bold text-lg shadow-md">Call</button>
+                <button id="btn-raise" onclick="handleAction('raise')" class="color-raise text-white py-4 rounded-xl font-bold text-lg shadow-md">Raise</button>
+            </div>
+
+            <button id="btn-next" onclick="nextHand()" class="hidden w-full bg-slate-700 text-white py-4 rounded-xl font-bold text-lg shadow-md mt-2">
+                Next Hand
+            </button>
+
+            <!-- Stats -->
+            <div class="mt-6 text-center py-3 rounded-lg border flex justify-between px-6" style="background-color: rgba(15, 23, 42, 0.5); border-color: rgba(51, 65, 85, 0.5);">
+                <div>
+                    <span class="text-xs text-slate-400 uppercase tracking-widest font-bold block">Correct</span>
+                    <div class="text-xl font-black text-emerald-400 mt-1" id="ui-score-correct">0</div>
+                </div>
+                <div>
+                    <span class="text-xs text-slate-400 uppercase tracking-widest font-bold block">Total</span>
+                    <div class="text-xl font-black text-white mt-1" id="ui-score-total">0</div>
+                </div>
+                <div>
+                    <span class="text-xs text-slate-400 uppercase tracking-widest font-bold block">Accuracy</span>
+                    <div class="text-xl font-black text-blue-400 mt-1"><span id="ui-score-percent">0</span>%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ▼ セクション2: チャート画面 ▼ -->
+        <div id="chart-section" class="section p-5 pt-2">
+            <h2 class="text-xl font-bold mb-4 text-emerald-400">Hand Range Chart</h2>
+
+            <div class="bg-slate-900 rounded-xl p-4 mb-4 shadow-inner border border-slate-700" style="border-color: rgba(51, 65, 85, 0.5);">
+                <div class="mb-3 flex justify-between items-center">
+                    <span class="text-xs text-slate-400 uppercase tracking-widest font-bold">Scenario</span>
+                    <select id="chart-scenario-select" class="bg-slate-800 text-sm font-bold text-emerald-400 tracking-wide border border-emerald-500 rounded outline-none p-1">
+                        <option value="open">Open (RFI)</option>
+                        <option value="open_2_5">Open (2.5BB No-Rake)</option>
+                        <option value="3bet">3-Bet (vs 5BB Open)</option>
+                        <option value="3bet_2_5">Defend (vs 2.5BB Open)</option>
+                        <option value="3bet_norake">3-Bet (No-Rake vs 2.5BB)</option>
+                    </select>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-xs text-slate-400 uppercase tracking-widest font-bold block mb-1">Position</span>
+                    <select id="chart-position-select" class="bg-slate-800 text-sm font-bold text-white tracking-wide border border-slate-600 rounded outline-none p-1 max-w-[140px]"></select>
+                </div>
+            </div>
+
+            <div id="range-grid" class="range-grid mb-4"></div>
+        </div>
+
+        <!-- ▼ セクション3: レビュー画面 ▼ -->
+        <div id="review-section" class="section p-5 pt-2">
+            <h2 class="text-xl font-bold mb-4 text-emerald-400">Mistakes List</h2>
+            <button onclick="startReviewQuiz()" class="w-full bg-emerald-600 text-white font-bold py-3 rounded-lg mb-4 shadow-md">
+                🎯 間違えた問題だけを復習する
+            </button>
+            <div class="overflow-x-auto bg-slate-900 rounded-lg border border-slate-700 p-2">
+                <table class="mistake-table">
+                    <thead><tr><th>Scenario</th><th>Pos</th><th>Hand</th><th>Mistake</th></tr></thead>
+                    <tbody id="mistake-list-body"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ▼ セクション4: 対戦画面 ▼ -->
+        <div id="play-section" class="section p-5 pt-2">
+            <h2 class="text-xl font-bold mb-4 text-emerald-400">VS CPU Mode (BTN vs BB)</h2>
+            <div class="bg-slate-900 rounded-xl p-4 shadow-inner border border-slate-700 text-center relative" style="border-color: rgba(51, 65, 85, 0.5);">
+                
+                <!-- CPU (Villain) -->
+                <div class="mb-4">
+                    <div class="text-slate-400 text-xs font-bold mb-1">CPU (BB) <span id="ui-cpu-stack" class="text-white ml-2">100 BB</span></div>
+                    <div id="ui-cpu-action" class="text-sm font-bold text-red-400 h-5 mb-2 transition-all"></div>
+                    <div class="flex justify-center space-x-2" id="ui-cpu-cards" style="min-height: 85px;">
+                        <!-- CPU Cards (Face down) -->
+                    </div>
+                </div>
+
+                <!-- Board & Pot -->
+                <div class="py-4 border-y border-slate-700 my-4">
+                    <div class="text-emerald-400 text-sm font-bold mb-2">POT: <span id="ui-pot-size" class="text-white text-lg">0 BB</span></div>
+                    <div class="flex justify-center space-x-2" id="ui-board-cards" style="min-height: 85px;">
+                        <!-- Community Cards -->
+                    </div>
+                </div>
+
+                <!-- Hero (You) -->
+                <div class="mt-4">
+                    <div class="flex justify-center space-x-2 mb-2" id="ui-hero-cards" style="min-height: 85px;">
+                        <!-- Hero Cards -->
+                    </div>
+                    <div id="ui-hero-action" class="text-sm font-bold text-blue-400 h-5 mt-2 transition-all"></div>
+                    <div class="text-slate-400 text-xs font-bold mt-1">You (BTN) <span id="ui-hero-stack" class="text-white ml-2">100 BB</span></div>
+                </div>
+            </div>
+
+            <!-- Action Controls -->
+            <div id="play-controls" class="grid grid-cols-3 gap-2 mt-4 hidden">
+                <button onclick="handlePlayAction('fold')" class="color-fold text-white py-3 rounded-xl font-bold text-sm shadow-md">Fold</button>
+                <button onclick="handlePlayAction('call')" class="color-call text-slate-900 py-3 rounded-xl font-bold text-sm shadow-md" id="btn-play-call">Check / Call</button>
+                <button onclick="handlePlayAction('raise')" class="color-raise text-white py-3 rounded-xl font-bold text-sm shadow-md" id="btn-play-raise">Bet / Raise</button>
+            </div>
+            
+            <button id="btn-play-start" onclick="startVsGame()" class="w-full bg-emerald-600 text-white font-bold py-4 rounded-xl shadow-md mt-4">
+                Start Game
+            </button>
+        </div>
+
+    <!-- Data Management Modal -->
+    <div id="data-modal" class="fixed inset-0 flex items-center justify-center hidden z-50 p-4 bg-black-80">
+        <div class="bg-slate-800 rounded-xl border border-slate-600 p-6 w-full max-w-md shadow-2xl relative">
+            <button onclick="toggleDataModal()" class="absolute top-4 right-4 text-slate-400 text-xl" style="background:none;">✖</button>
+            <h2 class="text-xl font-bold mb-4 text-emerald-400">Spreadsheet Sync</h2>
+            <p class="text-xs text-slate-400 mb-4">スプレッドシートへの保存・復元ができます。間違えた問題数: <span id="mistake-count-display" class="font-bold text-white">0</span></p>
+            
+            <button onclick="copyMistakesTSV()" class="w-full bg-blue-600 text-white font-bold py-2 rounded mb-4 text-sm">
+                📋 スプシ用にコピー (エクスポート)
+            </button>
+            
+            <div class="mb-2">
+                <label class="text-xs font-bold text-slate-400">スプシから復元 (インポート):</label>
+                <textarea id="import-tsv" class="w-full bg-slate-900 border border-slate-600 rounded p-2 text-xs text-slate-300 mt-1" style="height: 6rem; resize: none;" placeholder="スプシのセルをコピーしてここに貼り付け"></textarea>
+            </div>
+            <button onclick="importMistakesTSV()" class="w-full bg-emerald-600 text-white font-bold py-2 rounded mb-2 text-sm">
+                📥 貼り付けたデータを復元
+            </button>
+            <button onclick="clearMistakes()" class="w-full border font-bold py-2 rounded text-sm mt-4 text-red-400" style="background-color: rgba(127, 29, 29, 0.5); border-color: #b91c1c;">
+                🗑️ 間違えた問題リストをリセット
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. Data Sources (Minified JSON)
+        // ==========================================
+        const rangeDataOpen = { "UTG": {"AA": {"raise": 100,"fold": 0},"AKs": {"raise": 100,"fold": 0},"AQs": {"raise": 100,"fold": 0},"AJs": {"raise": 100,"fold": 0},"ATs": {"raise": 100,"fold": 0},"A9s": {"raise": 100,"fold": 0},"A8s": {"raise": 100,"fold": 0},"A7s": {"raise": 80,"fold": 20},"A6s": {"raise": 50,"fold": 50},"A5s": {"raise": 100,"fold": 0},"A4s": {"raise": 40,"fold": 60},"AKo": {"raise": 100,"fold": 0},"KK": {"raise": 100,"fold": 0},"KQs": {"raise": 100,"fold": 0},"KJs": {"raise": 80,"fold": 20},"KTs": {"raise": 20,"fold": 80},"AQo": {"raise": 100,"fold": 0},"KQo": {"raise": 100,"fold": 0},"QQ": {"raise": 100,"fold": 0},"AJo": {"raise": 60,"fold": 40},"KJ": {"raise": 70,"fold": 30},"JJ": {"raise": 100,"fold": 0},"JTs": {"raise": 5,"fold": 95},"ATo": {"raise": 100,"fold": 0},"KTo": {"raise": 20,"fold": 80},"TT": {"raise": 20,"fold": 80},"T9s": {"raise": 5,"fold": 95},"99": {"raise": 20,"fold": 80},"88": {"raise": 5,"fold": 95},"87s": {"raise":10,"fold": 90},"77": {"raise": 20,"fold": 80},"76s": {"raise": 10,"fold": 90},"66": {"raise": 20,"fold": 80},"65s": {"raise": 30,"fold": 70},"A5o": {"raise": 40,"fold": 60},"55": {"raise": 10,"fold": 90},"54s": {"raise": 30,"fold": 70}},
+                               "HJ": {"AA": {"raise": 100,"fold": 0},"AKs": {"raise": 100,"fold": 0},"AQs": {"raise": 100,"fold": 0},"AJs": {"raise": 100,"fold": 0},"ATs": {"raise": 100,"fold": 0},"A9s": {"raise": 100,"fold": 0},"A8s": {"raise": 100,"fold": 0},"A7s": {"raise": 100,"fold": 0},"A6s": {"raise": 100,"fold": 0},"A5s": {"raise": 100,"fold": 0},"A4s": {"raise": 100,"fold": 0},"A3s": {"raise": 5,"fold": 95},"AKo": {"raise": 100,"fold": 0},"KK": {"raise": 100,"fold": 0},"KQs": {"raise": 100,"fold": 0},"KJs": {"raise": 100,"fold": 0},"KTs": {"raise": 30,"fold": 70},"AQo": {"raise": 100,"fold": 0},"KQo": {"raise": 100,"fold": 0},"QQ": {"raise": 100,"fold": 0},"QJs": {"raise": 40,"fold": 60},"AJo": {"raise": 100,"fold": 0},"KJo": {"raise": 100,"fold": 0},"JJ": {"raise": 100,"fold": 0},"JTs": {"raise": 20,"fold": 80},"ATo": {"raise": 100,"fold": 0},"KTo": {"raise": 40,"fold": 60}, "TT": {"raise": 30,"fold": 70},"A9o": {"raise": 20,"fold": 80},"99": {"raise": 20,"fold": 80},"A8o": {"raise": 30,"fold": 70},"88": {"raise": 20,"fold": 80},"A7o": {"raise": 20,"fold": 80},"77": {"raise": 20,"fold": 80},"76s": {"raise": 20,"fold": 80},"66": {"raise": 30,"fold": 70},"65s": {"raise": 10,"fold": 90},"A5o": {"raise": 60,"fold": 40},"54s": {"raise": 40,"fold": 60},"A4o": {"raise": 20,"fold": 80}},
+                               "CO": {"AA": {"raise": 100,"fold": 0},"AKs": {"raise": 100,"fold": 0},"AQs": {"raise": 100,"fold": 0},"AJs": {"raise": 100,"fold": 0},"ATs": {"raise": 100,"fold": 0},"A9s": {"raise": 100,"fold": 0},"A8s": {"raise": 50,"fold": 50},"A7s": {"raise": 80,"fold": 0},"A6s": {"raise": 100,"fold": 0},"A5s": {"raise": 100,"fold": 0},"A4s": {"raise": 50,"fold": 50},"AKo": {"raise": 100,"fold": 0},"KK": {"raise": 100,"fold": 0},"KQs": {"raise": 100,"fold": 0},"KJs": {"raise": 100,"fold": 0},"KTs": {"raise": 100,"fold": 0},"AQo": {"raise": 100,"fold": 0},"KQo": {"raise": 100,"fold": 0},"QQ": {"raise": 100,"fold": 0},"QJs": {"raise": 100,"fold": 0},"QTs": {"raise": 100,"fold": 0},"AJo": {"raise": 100,"fold": 0},"KJo": {"raise": 100,"fold": 0},"QJo": {"raise": 100,"fold": 100},"JJ": {"raise": 100,"fold": 0},"JTs": {"raise": 60,"fold": 40},"ATo": {"raise": 100,"fold": 0},"KTo": {"raise": 100,"fold": 0},"QTo": {"raise": 20,"fold": 80},"TT": {"raise": 100,"fold": 0},"A9o": {"raise": 100,"fold": 0},"99": {"raise": 40,"fold": 60},"A8o": {"raise": 80,"fold": 20},"88": {"raise": 40,"fold": 60},"A7o": {"raise": 70,"fold": 30},"77": {"raise": 30,"fold": 70},"76s": {"raise": 10,"fold": 90},"A6o": {"raise": 40,"fold": 60},"66": {"raise": 30,"fold": 70},"65s": {"raise": 40,"fold": 60},"A5o": {"raise": 100,"fold": 20},"55": {"raise": 10,"fold": 90},"54s": {"raise": 40,"fold": 60},"A4o": {"raise": 20,"fold": 80}},
+                               "BTN": {"AA": {"raise": 100,"fold": 0},"AKs": {"raise": 100,"fold": 0},"AQs": {"raise": 100,"fold": 0},"AJs": {"raise": 100,"fold": 0},"ATs": {"raise": 100,"fold": 0},"A9s": {"raise": 100,"fold": 0},"A8s": {"raise": 100,"fold": 0},"A7s": {"raise": 100,"fold": 0},"A6s": {"raise": 100,"fold": 0},"A5s": {"raise": 100,"fold": 0},"A4s": {"raise": 100,"fold": 0},"A3s": {"raise": 100,"fold": 0},"A2s": {"raise": 100,"fold": 0},"AKo": {"raise": 100,"fold": 0},"KK": {"raise": 100,"fold": 0},"KQs": {"raise": 100,"fold": 0},"KJs": {"raise": 100,"fold": 0},"KTs": {"raise": 100,"fold": 0},"K9s": {"raise": 100,"fold": 0},"K8s": {"raise": 100,"fold": 0},"AQo": {"raise": 100,"fold": 0},"KQo": {"raise": 100,"fold": 0},"QQ": {"raise": 100,"fold": 0},"QJs": {"raise": 100,"fold": 0},"QTs": {"raise": 100,"fold": 0},"Q9s": {"raise": 100,"fold": 0},"AJo": {"raise": 100,"fold": 0},"KJo": {"raise": 100,"fold": 0},"QJo": {"raise": 100,"fold": 0},"JJ": {"raise": 100,"fold": 0},"JTs": {"raise": 100,"fold": 0},"J9s": {"raise": 60,"fold": 40},"ATo": {"raise": 100,"fold": 0},"KTo": {"raise": 100,"fold": 0},"QTo": {"raise": 100,"fold": 0},"JTo": {"raise": 100,"fold": 0},"TT": {"raise": 100,"fold": 0},"T9s": {"raise": 100,"fold": 0},"T8s": {"raise": 40,"fold": 60},"A9o": {"raise": 100,"fold": 0},"K9o": {"raise": 70,"fold": 30},"Q9o": {"raise": 60,"fold": 40},"99": {"raise": 100,"fold": 0},"98s": {"raise": 10,"fold": 90},"A8o": {"raise": 100,"fold": 0},"K8o": {"raise": 50,"fold": 50},"88": {"raise": 100,"fold": 0},"A7o": {"raise": 80,"fold": 20},"77": {"raise": 100,"fold": 0},"76s": {"raise": 20,"fold": 80},"A6o": {"raise": 100,"fold": 0},"66": {"raise": 100,"fold": 0},"65s": {"raise": 30,"fold": 70},"A5o": {"raise": 100,"fold": 0},"55": {"raise": 100,"fold": 0},"54s": {"raise": 70,"fold": 30},"A4o": {"raise": 100,"fold": 0},"A3o": {"raise": 100,"fold": 0},"A2o": {"raise": 100,"fold": 0} } };
+        // ▼ 追加: レーキなし2.5BBオープンのレンジデータ (No Rake RFI 2.5BB) ▼
+        const rangeDataOpen2_5 = {
+            "UTG": { "AA": {"raise": 100,"fold": 0}, "AKs": {"raise": 100,"fold": 0}, "AQs": {"raise": 100,"fold": 0}, "AJs": {"raise": 100,"fold": 0}, "ATs": {"raise": 100,"fold": 0}, "A9s": {"raise": 100,"fold": 0}, "A8s": {"raise": 100,"fold": 0}, "A7s": {"raise": 100,"fold": 0}, "A6s": {"raise": 100,"fold": 0}, "A5s": {"raise": 100,"fold": 0}, "A4s": {"raise": 100,"fold": 0}, "A3s": {"raise": 100,"fold": 0}, "A2s": {"raise": 45,"fold": 55}, "AKo": {"raise": 100,"fold": 0}, "KK": {"raise": 100,"fold": 0}, "KQs": {"raise": 100,"fold": 0}, "KJs": {"raise": 100,"fold": 0}, "KTs": {"raise": 100,"fold": 0}, "K9s": {"raise": 100,"fold": 0}, "K8s": {"raise": 100,"fold": 0}, "K7s": {"raise": 58,"fold": 42}, "AQo": {"raise": 100,"fold": 0}, "KQo": {"raise": 100,"fold": 0}, "QQ": {"raise": 100,"fold": 0}, "QJs": {"raise": 100,"fold": 0}, "QTs": {"raise": 100,"fold": 0}, "Q9s": {"raise": 100,"fold": 0},  "AJo": {"raise": 100,"fold": 0}, "KJo": {"raise": 77,"fold": 23}, "QJo": {"raise": 39,"fold": 61}, "JJ": {"raise": 100,"fold": 0}, "JTs": {"raise": 100,"fold": 0}, "J9s": {"raise": 100,"fold": 0}, "ATo": {"raise": 85,"fold": 15}, "KTo": {"raise": 2,"fold": 98}, "TT": {"raise": 100,"fold": 0}, "T9s": {"raise": 100,"fold": 0}, "T8s": {"raise": 36,"fold": 64}, "99": {"raise": 100,"fold": 0}, "98s": {"raise": 23,"fold": 77}, "88": {"raise": 100,"fold": 0}, "87s": {"raise": 14,"fold": 86}, "77": {"raise": 100,"fold": 0}, "76s": {"raise": 25,"fold": 75}, "66": {"raise": 100,"fold": 0}, "65s": {"raise": 46,"fold": 54}, "55": {"raise": 93,"fold": 7}, "54s": {"raise": 26,"fold": 74}, "44": {"raise": 2,"fold": 98}},
+            "HJ": { "AA": {"raise": 100,"fold": 0}, "AKs": {"raise": 100,"fold": 0}, "AQs": {"raise": 100,"fold": 0}, "AJs": {"raise": 100,"fold": 0}, "ATs": {"raise": 100,"fold": 0}, "A9s": {"raise": 100,"fold": 0}, "A8s": {"raise": 100,"fold": 0}, "A7s": {"raise": 100,"fold": 0}, "A6s": {"raise": 100,"fold": 0}, "A5s": {"raise": 100,"fold": 0}, "A4s": {"raise": 100,"fold": 0}, "A3s": {"raise": 100,"fold": 0}, "A2s": {"raise": 100,"fold": 0}, "AKo": {"raise": 100,"fold": 0}, "KK": {"raise": 100,"fold": 0}, "KQs": {"raise": 100,"fold": 0}, "KJs": {"raise": 100,"fold": 0}, "KTs": {"raise": 100,"fold": 0}, "K9s": {"raise": 100,"fold": 0}, "K8s": {"raise": 100,"fold": 0}, "K7s": {"raise": 100,"fold": 0}, "K6s": {"raise": 79,"fold": 21}, "K5s": {"raise": 40,"fold": 60}, "AQo": {"raise": 100,"fold": 0}, "KQo": {"raise": 100,"fold": 0}, "QQ": {"raise": 100,"fold": 0}, "QJs": {"raise": 100,"fold": 0}, "QTs": {"raise": 100,"fold": 0}, "Q9s": {"raise": 100,"fold": 0}, "Q8s": {"raise": 58,"fold": 52}, "AJo": {"raise": 100,"fold": 0}, "KJo": {"raise": 100,"fold": 0}, "QJo": {"raise": 88,"fold": 12}, "JJ": {"raise": 100,"fold": 0}, "JTs": {"raise": 100,"fold": 0}, "J9s": {"raise": 100,"fold": 0}, "J8s": {"raise": 55,"fold": 45}, "ATo": {"raise": 100,"fold": 0}, "KTo": {"raise": 68,"fold": 32}, "QTo": {"raise": 19,"fold": 81}, "JTo": {"raise": 40,"fold": 60}, "TT": {"raise": 100,"fold": 0}, "T9s": {"raise": 100,"fold": 0}, "T8s": {"raise": 100,"fold": 0}, "A9o": {"raise": 11,"fold": 89}, "99": {"raise": 100,"fold": 0}, "98s": {"raise": 100,"fold": 0}, "88": {"raise": 100,"fold": 0}, "87s": {"raise": 36,"fold": 64}, "77": {"raise": 100,"fold": 0}, "76s": {"raise": 38,"fold": 62}, "66": {"raise": 100,"fold": 0}, "65s": {"raise": 61,"fold": 39}, "55": {"raise": 100,"fold": 0}, "54s": {"raise": 32,"fold": 68}, "44": {"raise": 63,"fold": 37}},
+            "CO": { "AA": {"raise": 100,"fold": 0}, "AKs": {"raise": 100,"fold": 0}, "AQs": {"raise": 100,"fold": 0}, "AJs": {"raise": 100,"fold": 0}, "ATs": {"raise": 100,"fold": 0}, "A9s": {"raise": 100,"fold": 0}, "A8s": {"raise": 100,"fold": 0}, "A7s": {"raise": 100,"fold": 0}, "A6s": {"raise": 100,"fold": 0}, "A5s": {"raise": 100,"fold": 0}, "A4s": {"raise": 100,"fold": 0}, "A3s": {"raise": 100,"fold": 0}, "A2s": {"raise": 100,"fold": 0}, "AKo": {"raise": 100,"fold": 0}, "KK": {"raise": 100,"fold": 0}, "KQs": {"raise": 100,"fold": 0}, "KJs": {"raise": 100,"fold": 0}, "KTs": {"raise": 100,"fold": 0}, "K9s": {"raise": 100,"fold": 0}, "K8s": {"raise": 100,"fold": 0}, "K7s": {"raise": 100,"fold": 0}, "K6s": {"raise": 100,"fold": 0}, "K5s": {"raise": 100,"fold": 0}, "K4s": {"raise": 100,"fold": 0}, "K3s": {"raise": 64,"fold": 36}, "AQo": {"raise": 100,"fold": 0}, "KQo": {"raise": 100,"fold": 0}, "QQ": {"raise": 100,"fold": 0}, "QJs": {"raise": 100,"fold": 0}, "QTs": {"raise": 100,"fold": 0}, "Q9s": {"raise": 100,"fold": 0}, "Q8s": {"raise": 100,"fold": 0}, "Q7s": {"raise": 100,"fold": 0}, "Q6s": {"raise": 85,"fold": 15}, "Q5s": {"raise": 9,"fold": 91}, "AJo": {"raise": 100,"fold": 0}, "KJo": {"raise": 100,"fold": 0}, "QJo": {"raise": 100,"fold": 0}, "JJ": {"raise": 100,"fold": 0}, "JTs": {"raise": 100,"fold": 0}, "J9s": {"raise": 100,"fold": 0}, "J8s": {"raise": 100,"fold": 0}, "J7s": {"raise": 70,"fold": 30}, "ATo": {"raise": 100,"fold": 0}, "KTo": {"raise": 100,"fold": 0}, "QTo": {"raise": 100,"fold": 0}, "JTo": {"raise": 100,"fold": 0}, "TT": {"raise": 100,"fold": 0}, "T9s": {"raise": 100,"fold": 0}, "T8s": {"raise": 100,"fold": 10}, "T7s": {"raise": 100,"fold": 0}, "A9o": {"raise": 100,"fold": 0}, "T9o": {"raise": 21,"fold": 79}, "99": {"raise": 100,"fold": 0}, "98s": {"raise": 100,"fold": 0}, "97s": {"raise": 100,"fold": 0}, "A8o": {"raise": 100,"fold": 0}, "88": {"raise": 100,"fold": 0}, "87s": {"raise": 100,"fold": 0}, "77": {"raise": 100,"fold": 0}, "76s": {"raise": 92,"fold": 8}, "66": {"raise": 100,"fold": 0}, "65s": {"raise": 100,"fold": 0}, "A5o": {"raise": 15,"fold": 85}, "55": {"raise": 100,"fold": 0}, "54s": {"raise": 57,"fold": 43}, "44": {"raise": 100,"fold": 0}, "33": {"raise": 87,"fold": 13} },
+            "BTN": { "AA": {"raise": 100,"fold": 0}, "AKs": {"raise": 100,"fold": 0}, "AQs": {"raise": 100,"fold": 0}, "AJs": {"raise": 100,"fold": 0}, "ATs": {"raise": 100,"fold": 0}, "A9s": {"raise": 100,"fold": 0}, "A8s": {"raise": 100,"fold": 0}, "A7s": {"raise": 100,"fold": 0}, "A6s": {"raise": 100,"fold": 0}, "A5s": {"raise": 100,"fold": 0}, "A4s": {"raise": 100,"fold": 0}, "A3s": {"raise": 100,"fold": 0}, "A2s": {"raise": 100,"fold": 0}, "AKo": {"raise": 100,"fold": 0}, "KK": {"raise": 100,"fold": 0}, "KQs": {"raise": 100,"fold": 0}, "KJs": {"raise": 100,"fold": 0}, "KTs": {"raise": 100,"fold": 0}, "K9s": {"raise": 100,"fold": 0}, "K8s": {"raise": 100,"fold": 0}, "K7s": {"raise": 100,"fold": 0}, "K6s": {"raise": 100,"fold": 0}, "K5s": {"raise": 100,"fold": 0}, "K4s": {"raise": 100,"fold": 0}, "K3s": {"raise": 100,"fold": 0}, "K2s": {"raise": 100,"fold": 0}, "AQo": {"raise": 100,"fold": 0}, "KQo": {"raise": 100,"fold": 0}, "QQ": {"raise": 100,"fold": 0}, "QJs": {"raise": 100,"fold": 0}, "QTs": {"raise": 100,"fold": 0}, "Q9s": {"raise": 100,"fold": 0}, "Q8s": {"raise": 100,"fold": 0}, "Q7s": {"raise": 100,"fold": 0}, "Q6s": {"raise": 100,"fold": 0}, "Q5s": {"raise": 100,"fold": 0}, "Q4s": {"raise": 100,"fold": 0}, "Q3s": {"raise": 100,"fold": 0}, "Q2s": {"raise": 27,"fold": 73}, "AJo": {"raise": 100,"fold": 0}, "KJo": {"raise": 100,"fold": 0}, "QJo": {"raise": 100,"fold": 0}, "JJ": {"raise": 100,"fold": 0}, "JTs": {"raise": 100,"fold": 0}, "J9s": {"raise": 100,"fold": 0}, "J8s": {"raise": 100,"fold": 0}, "J7s": {"raise": 100,"fold": 0}, "J6s": {"raise": 100,"fold": 0}, "J5s": {"raise": 100,"fold": 0}, "J4s": {"raise": 69,"fold": 31}, "ATo": {"raise": 100,"fold": 0}, "KTo": {"raise": 100,"fold": 0}, "QTo": {"raise": 100,"fold": 0}, "JTo": {"raise": 100,"fold": 0}, "TT": {"raise": 100,"fold": 0}, "T9s": {"raise": 100,"fold": 0}, "T8s": {"raise": 100,"fold": 0}, "T7s": {"raise": 100,"fold": 0}, "T6s": {"raise": 100,"fold": 0}, "A9o": {"raise": 100,"fold": 0}, "K9o": {"raise": 100,"fold": 0}, "Q9o": {"raise": 100,"fold": 0}, "J9o": {"raise": 100,"fold": 0}, "T9o": {"raise": 100,"fold": 0}, "99": {"raise": 100,"fold": 0}, "98s": {"raise": 100,"fold": 0}, "97s": {"raise": 100,"fold": 0}, "96s": {"raise": 100,"fold": 0}, "A8o": {"raise": 100,"fold": 0}, "K8o": {"raise": 94,"fold": 6}, "J8o": {"raise": 17,"fold": 83}, "T8o": {"raise": 55,"fold": 45}, "98o": {"raise": 52,"fold": 48}, "88": {"raise": 100,"fold": 0}, "87s": {"raise": 100,"fold": 0}, "86s": {"raise": 100,"fold": 0}, "85s": {"raise": 79,"fold": 21}, "A7o": {"raise": 100,"fold": 0}, "77": {"raise": 100,"fold": 0}, "76s": {"raise": 100,"fold": 0}, "75s": {"raise": 100,"fold": 0}, "A6o": {"raise": 100,"fold": 0}, "66": {"raise": 100,"fold": 0}, "65s": {"raise": 100,"fold": 0}, "A5o": {"raise": 100,"fold": 0}, "55": {"raise": 100,"fold": 0}, "54s": {"raise": 100,"fold": 0}, "A4o": {"raise": 100,"fold": 0}, "44": {"raise": 100,"fold": 0}, "A3o": {"raise": 2,"fold": 98}, "33": {"raise": 100,"fold": 0}, "22": {"raise": 100,"fold": 0} }
+        };
+        const rangeData3Bet = { "HJ_vs_UTG": { "AA": {"raise": 100,"fold": 0}, "AKs": {"raise": 100,"fold": 0}, "AQs": {"raise": 100,"fold": 0}, "AJs": {"raise": 20,"fold": 80}, "ATs": {"raise": 40,"fold": 60},"A9s": {"raise": 40,"fold": 60}, "A8s": {"raise": 50,"fold": 50},"A5s": {"raise": 60,"fold": 40}, "A4s": {"raise": 40,"fold": 60}, "AKo": {"raise": 100,"fold": 0}, "KK": {"raise": 100,"fold": 0}, "KQs": {"raise": 100,"fold": 0}, "KJs": {"raise": 70,"fold": 30}, "KTs": {"raise": 90,"fold": 10},"K9s": {"raise": 50,"fold": 50},"K7s": {"raise": 10,"fold": 0},"K6s": {"raise": 10,"fold": 0},"K5s": {"raise": 10,"fold": 0},"K4s": {"raise": 5,"fold": 95}, "AQo": {"raise": 40,"fold": 60}, "QQ": {"raise": 100,"fold": 0}, "JJ": {"raise": 30,"fold": 70}, "TT": {"raise": 20,"fold": 80}, "99": {"raise": 5,"fold": 95}, "88": {"raise": 20,"fold": 80},"87s": {"raise": 10,"fold": 90}, "77": {"raise": 5,"fold": 95},"76s": {"raise": 20,"fold": 80}, "65s": {"raise": 30,"fold": 70} },
+                               "BTN_vs_UTG": { "AA": {"raise": 100,"fold": 0}, "AKs": {"raise": 100,"fold": 0}, "AQs": {"raise": 50, "call": 50, "fold": 0}, "AJs": {"raise": 0, "call": 10, "fold": 90}, "ATs": {"raise": 20,"fold": 80}, "A9s": {"raise": 50,"fold": 50},"A8s": {"raise": 50,"fold": 50}, "A5s": {"raise": 50,"fold": 50}, "A4s": {"raise": 60,"fold": 40}, "AKo": {"raise": 90, "call": 10, "fold": 0}, "KK": {"raise": 100,"fold": 0}, "KQs": {"raise": 100,"fold": 0}, "KJs": {"raise": 70,"fold": 30}, "KTs": {"raise": 90,"fold": 10},"K9s": {"raise": 90,"fold": 10},"K7s": {"raise": 15,"fold": 85},"K6s": {"raise": 20,"fold": 80},"K4s": {"raise": 10,"fold": 90}, "AQo": {"raise": 60,"fold": 40}, "KQo": {"raise": 20,"fold": 80}, "QQ": {"raise": 100,"fold": 0}, "JJ": {"raise": 30, "call":20, "fold": 60}, "JTs": {"raise": 0,"call": 10, "fold": 90}, "TT": {"raise": 20,"call":10, "fold": 70}, "99": {"raise": 20,"call":5, "fold": 75}, "88": {"raise": 15, "call":5,"fold": 85}, "77": {"raise": 5,"call":5,"fold": 90}, "65s": {"raise": 10,"call":10,"fold": 80}, "54s": {"raise": 0,"call":20,"fold": 80} },
+                               "SB_vs_BTN": { "AA": {"raise": 100,"fold": 0}, "AKs": {"raise": 100,"fold": 0}, "AQs": {"raise": 100,"fold": 0}, "AJs": {"raise": 100,"fold": 0}, "ATs": {"raise": 100,"fold": 0}, "A9s": {"raise": 100,"fold": 0}, "A8s": {"raise": 40,"fold": 60}, "A5s": {"raise": 100,"fold": 0}, "A4s": {"raise": 40,"fold": 60}, "AKo": {"raise": 100,"fold": 0}, "KK": {"raise": 100,"fold": 0}, "KQs": {"raise": 100,"fold": 0}, "KJs": {"raise": 100,"fold": 0}, "KTs": {"raise": 100,"fold": 0},"K9s": {"raise": 40,"fold": 60}, "AQo": {"raise": 100,"fold": 0}, "KQo": {"raise": 60,"fold": 40}, "QQ": {"raise": 100,"fold": 0}, "QJs": {"raise": 100,"fold": 0}, "QTs": {"raise": 100,"fold": 0}, "AJo": {"raise": 80,"fold": 20}, "KJo": {"raise": 5,"fold": 95}, "JJ": {"raise": 100,"fold": 0}, "JTs": {"raise": 100,"fold": 0}, "TT": {"raise": 100,"fold": 0}, "T9s": {"raise": 70,"fold": 30}, "99": {"raise": 100,"fold": 0}, "88": {"raise": 100,"fold": 0}, "77": {"raise": 100,"fold": 0}, "66": {"raise": 10,"fold": 90}, "65s": {"raise": 10,"fold": 90} },
+                               "BB_vs_BTN": { "AA": {"raise": 100,"fold": 0}, "AKs": {"raise": 100,"fold": 0}, "AQs": {"raise": 100,"fold": 0}, "AJs": {"raise": 100,"fold": 0}, "ATs": {"raise": 100,"fold": 0}, "A9s": {"raise": 100,"fold": 0}, "A8s": {"raise": 100,"fold": 0}, "A5s": {"raise": 100,"fold": 0}, "A4s": {"raise": 40,"fold": 60}, "AKo": {"raise": 100,"fold": 0}, "KK": {"raise": 100,"fold": 0}, "KQs": {"raise": 100,"fold": 0}, "KJs": {"raise": 100,"fold": 0}, "KTs": {"raise": 100,"fold": 0}, "K9s": {"raise": 80,"fold": 20}, "AQo": {"raise": 100,"fold": 0}, "KQo": {"raise": 100,"fold": 0}, "QQ": {"raise": 100,"fold": 0}, "QJs": {"raise": 100,"fold": 0}, "QTs": {"raise": 100,"fold": 0}, "AJo": {"raise": 100,"fold": 0}, "JJ": {"raise": 100,"fold": 0}, "JTs": {"raise": 100,"fold": 0}, "J9s": {"raise": 80,"fold": 20}, "ATo": {"raise": 20,"fold": 80}, "TT": {"raise": 100,"fold": 0}, "T9s": {"raise": 100,"fold": 0}, "99": {"raise": 100,"fold": 0}, "88": {"raise": 100,"fold": 0}, "77": {"raise": 100,"fold": 0}, "66": {"raise": 50,"fold": 50}, "65s": {"raise": 20,"fold": 80}, "55": {"raise": 30,"fold": 70} },
+                               "BB_vs_UTG": { "AA": {"raise": 100,"fold": 0}, "AKs": {"raise": 100,"fold": 0}, "AQs": {"raise": 100,"fold": 0}, "AJs": {"raise": 20,"fold": 80}, "ATs": {"raise": 20,"fold": 80}, "A5s": {"raise": 60,"fold": 40},"A4s": {"raise": 10,"fold": 90}, "AKo": {"raise": 100,"fold": 0}, "KK": {"raise": 100,"fold": 0}, "KQs": {"raise": 100,"fold": 0}, "KJs": {"raise": 70,"fold": 30}, "KTs": {"raise": 100,"fold": 0},"K9s": {"raise": 30,"fold": 70},"K8s": {"raise": 5,"fold": 95}, "AQo": {"raise": 50,"fold": 50}, "QQ": {"raise": 100,"fold": 0}, "QJs": {"raise": 10,"fold": 90}, "QTs": {"raise": 10,"fold": 90}, "JJ": {"raise": 40,"fold": 60}, "TT": {"raise": 10,"fold": 90}, "99": {"raise": 20,"fold": 80}, "88": {"raise": 20,"fold": 80}, "88": {"raise": 30,"fold": 70}, "77": {"raise": 5,"fold": 95}, "76s": {"raise": 30,"fold": 70}, "65s": {"raise": 40,"fold": 60}, "54s": {"raise": 20,"fold": 80} } };
+        const rangeData3Bet2_5 = { "BB_vs_BTN_2.5": { "AA": { "raise": 100, "call": 0, "fold": 0 }, "AKs": { "raise": 100, "call": 0, "fold": 0 }, "AQs": { "raise": 100, "call": 0, "fold": 0 }, "AJs": { "raise": 100, "call": 0, "fold": 0 }, "ATs": { "raise": 100, "call": 0, "fold": 0 }, "A9s": { "raise": 0, "call": 100, "fold": 0 }, "A8s": { "raise": 0, "call": 100, "fold": 0 }, "A7s": { "raise": 0, "call": 100, "fold": 0 }, "A6s": { "raise": 0, "call": 100, "fold": 0 }, "A5s": { "raise": 100, "call": 0, "fold": 0 }, "A4s": { "raise": 100, "call": 0, "fold": 0 }, "A3s": { "raise": 70, "call": 30, "fold": 0 }, "A2s": { "raise": 50, "call": 50, "fold": 0 }, "AKo": { "raise": 100, "call": 0, "fold": 0 }, "KK": { "raise": 100, "call": 0, "fold": 0 }, "KQs": { "raise": 100, "call": 0, "fold": 0 }, "KJs": { "raise": 0, "call": 100, "fold": 0 }, "KTs": { "raise": 90, "call": 10, "fold": 0 }, "K9s": { "raise": 0, "call": 100, "fold": 0 }, "K8s": { "raise": 0, "call": 100, "fold": 0 },"K7s": { "raise": 0, "call": 100, "fold": 0 },"K6s": { "raise": 30, "call": 70, "fold": 10 }, "K5s": { "raise": 0, "call": 100, "fold": 0 }, "K4s": { "raise": 10, "call": 90, "fold": 0 }, "K3s": { "raise": 100, "call": 0, "fold": 0 }, "K2s": { "raise": 50, "call": 50, "fold": 0 }, "AQo": { "raise": 100, "call": 0, "fold": 0 }, "KQo": { "raise": 50, "call": 50, "fold": 0 }, "QQ": { "raise": 100, "call": 0, "fold": 0 }, "QJs": { "raise": 50, "call": 50, "fold": 0 }, "QTs": { "raise": 100, "call": 0, "fold": 0 }, "Q9s": { "raise": 0, "call": 100, "fold": 0 }, "Q8s": { "raise": 0, "call": 100, "fold": 0 }, "Q7s": { "raise": 50, "call": 50, "fold": 0 }, "Q6s": { "raise": 70, "call": 30, "fold": 0 }, "Q5s": { "raise": 0, "call": 50, "fold": 50 }, "AJo": { "raise": 30, "call": 70, "fold": 0 }, "KJo": { "raise": 50, "call": 50, "fold": 0 },"QJo": { "raise": 50, "call": 50, "fold": 0 }, "JJ": { "raise": 100, "call": 0, "fold": 0 }, "JTs": { "raise": 60, "call": 40, "fold": 0 }, "J9s": { "raise": 0, "call": 100, "fold": 50 },"J8s": { "raise": 30, "call": 70, "fold": 0 }, "ATo": { "raise": 10, "call": 80, "fold": 10 }, "KTo": { "raise": 50, "call": 50, "fold": 0 }, "QTo": { "raise": 50, "call": 50, "fold": 0 }, "JTo": { "raise": 50, "call": 50, "fold": 0 }, "TT": { "raise": 100, "call": 0, "fold": 0 }, "T9s": { "raise": 80, "call": 20, "fold": 0 }, "T8s": { "raise": 50, "call": 50, "fold": 0}, "T7s": { "raise": 50, "call": 50, "fold": 0 }, "A9o": { "raise": 30, "call": 70, "fold": 0 }, "99": { "raise": 80, "call": 20, "fold": 0 }, "98s": { "raise": 40, "call": 60, "fold": 0 }, "97s": { "raise": 20, "call": 80, "fold": 0 }, "A8o": { "raise": 50, "call": 50, "fold": 0 }, "88": { "raise": 0, "call": 100, "fold": 0 }, "87s": { "raise": 50, "call": 50, "fold": 0 },"86s": { "raise": 10, "call": 90, "fold": 0 }, "A7o": { "raise": 20, "call": 0, "fold": 80 }, "77": { "raise": 0, "call": 100, "fold": 0 }, "76s": { "raise": 60, "call": 40, "fold": 0 }, "75s": { "raise": 0, "call": 100, "fold": 0 }, "66": { "raise": 30, "call": 70, "fold": 0 }, "65s": { "raise": 80, "call": 20, "fold": 0 }, "64s": { "raise": 0, "call": 100, "fold": 0 }, "A5o": { "raise": 60, "call": 40, "fold": 0 },"55": { "raise": 0, "call": 100, "fold": 0 }, "54s": { "raise": 70, "call": 30, "fold": 0 }, "53s": { "raise": 0, "call": 100, "fold": 0 }, "44": { "raise": 0, "call": 100, "fold": 0 }, "43s": { "raise": 0, "call": 40, "fold": 60 }, "33": { "raise": 0, "call": 100, "fold": 0 }, "22": { "raise": 0, "call": 100, "fold": 0 } },
+                                 "BB_vs_UTG_2.5": { "AA": { "raise": 100, "call": 0, "fold": 0 }, "AKs": { "raise": 100, "call": 0, "fold": 0 }, "AQs": { "raise": 80, "call": 20, "fold": 0 }, "AJs": { "raise": 0, "call": 100, "fold": 0 }, "ATs": { "raise": 0, "call": 100, "fold": 0 },"A9s": { "raise": 0, "call": 100, "fold": 0 },"A8s": { "raise": 0, "call": 100, "fold": 0 }, "A7s": { "raise": 10, "call": 90, "fold": 0 }, "A6s": { "raise": 80, "call": 20, "fold": 0 }, "A5s": { "raise": 20, "call": 80, "fold": 0 }, "A4s": { "raise": 100, "call": 0, "fold": 0 }, "A3s": { "raise": 70, "call": 30, "fold": 0 },  "A2s": { "raise": 60, "call": 40, "fold": 0 }, "AKo": { "raise": 90, "call": 10, "fold": 0 }, "KK": { "raise": 100, "call": 0, "fold": 0 }, "KQs": { "raise": 10, "call": 90, "fold": 0 }, "KJs": { "raise": 5, "call": 95, "fold": 0 }, "KTs": { "raise": 20, "call": 80, "fold": 0 }, "K9s": { "raise": 50, "call": 50, "fold": 0 },"K8s": { "raise": 80, "call": 10, "fold": 10 }, "K7s": { "raise": 80, "call": 0, "fold": 20 }, "K6s": { "raise": 5, "call": 0, "fold": 95 }, "K5s": { "raise": 50, "call": 0, "fold": 50 }, "K4s": { "raise": 5, "call": 0, "fold": 95 }, "AQo": { "raise": 0, "call": 100, "fold": 0 },"KQo": { "raise": 50, "call": 50, "fold": 0 }, "QQ": { "raise": 100, "call": 0, "fold": 0 }, "QJs": { "raise": 40, "call": 60, "fold": 0 }, "QTs": { "raise": 20, "call": 80, "fold": 0 }, "Q9s": { "raise": 30, "call": 70, "fold": 0 }, "AJo": { "raise": 0, "call": 100, "fold": 0 }, "JJ": { "raise": 0, "call": 100, "fold": 0 }, "JTs": { "raise": 0, "call": 100, "fold": 0 }, "J9s": { "raise": 0, "call": 80, "fold": 20 }, "TT": { "raise": 0, "call": 100, "fold": 0 },  "T9s": { "raise": 10, "call": 90, "fold": 0 }, "T8s": { "raise": 10, "call": 90, "fold": 0 }, "99": { "raise": 0, "call": 100, "fold": 0 }, "98s": { "raise": 0, "call": 100, "fold": 0 }, "97s": { "raise": 0, "call": 40, "fold": 60 }, "88": { "raise": 0, "call": 100, "fold": 0 }, "87s": { "raise": 60, "call": 40, "fold": 0 }, "86s": { "raise": 0, "call": 60, "fold": 40 }, "77": { "raise": 0, "call": 100, "fold": 0 }, "76s": { "raise": 20, "call": 80, "fold": 0 }, "75s": { "raise": 0, "call": 20, "fold": 80 }, "66": { "raise": 10, "call": 90, "fold": 0 }, "65s": { "raise": 30, "call": 70, "fold": 0 }, "64s": { "raise": 0, "call": 100, "fold": 0 },"55": { "raise": 0, "call": 100, "fold": 0 }, "54s": { "raise": 30, "call": 70, "fold": 0 }, "53s": { "raise": 0, "call": 20, "fold": 80 },"44": { "raise": 0, "call": 100, "fold": 0 }, "43s": { "raise": 0, "call": 20, "fold": 80 },"33": { "raise": 0, "call": 100, "fold": 0 }, "22": { "raise": 0, "call": 100, "fold": 0 } },
+                                 "SB_vs_BTN_2.5": { "AA": { "raise": 100, "call": 0, "fold": 0 }, "AKs": { "raise": 100, "call": 0, "fold": 0 }, "AQs": { "raise": 100, "call": 0, "fold": 0 }, "AJs": { "raise": 100, "call": 0, "fold": 0 }, "ATs": { "raise": 100, "call": 0, "fold": 0 }, "A9s": { "raise": 100, "call": 0, "fold": 0 }, "A8s": { "raise": 100, "call": 0, "fold": 0 }, "A7s": { "raise": 100, "call": 0, "fold": 0 }, "A6s": { "raise": 70, "call": 0, "fold": 30 }, "A5s": { "raise": 100, "call": 0, "fold": 0 }, "A4s": { "raise": 100, "call": 0, "fold": 0 }, "A3s": { "raise": 60, "call": 0, "fold": 40 }, "A2s": { "raise": 40, "call": 0, "fold": 60 }, "AKo": { "raise": 100, "call": 0, "fold": 0 }, "KK": { "raise": 100, "call": 0, "fold": 0 }, "KQs": { "raise": 100, "call": 0, "fold": 0 }, "KJs": { "raise": 100, "call": 0, "fold": 0 }, "KTs": { "raise": 100, "call": 0, "fold": 0 }, "K9s": { "raise": 100, "call": 0, "fold": 0 }, "K8s": { "raise": 10, "call": 0, "fold": 90 }, "K6s": { "raise": 20, "call": 0, "fold": 80 }, "AQo": { "raise": 100, "call": 0, "fold": 0 }, "KQo": { "raise": 100, "call": 0, "fold": 0 }, "QQ": { "raise": 100, "call": 0, "fold": 0 }, "QJs": { "raise": 100, "call": 0, "fold": 0 }, "QTs": { "raise": 100, "call": 0, "fold": 0 }, "Q9s": { "raise": 100, "call": 0, "fold": 0 }, "AJo": { "raise": 100, "call": 0, "fold": 0 }, "KJo": { "raise": 100, "call": 0, "fold": 0 }, "QJo": { "raise": 40, "call": 0, "fold": 60 }, "JJ": { "raise": 100, "call": 0, "fold": 0 }, "JTs": { "raise": 100, "call": 0, "fold": 0 }, "ATo": { "raise": 100, "call": 0, "fold": 0 }, "KTo": { "raise": 40, "call": 0, "fold": 60 }, "TT": { "raise": 100, "call": 0, "fold": 0 }, "T9s": { "raise": 30, "call": 0, "fold": 70 },"99": { "raise": 100, "call": 0, "fold": 0 }, "98s": { "raise": 40, "call": 0, "fold": 60 }, "88": { "raise": 100, "call": 0, "fold": 0 }, "77": { "raise": 40, "call": 0, "fold": 60 }, "66": { "raise": 30, "call": 0, "fold": 70 },  },
+                                 "BTN_vs_UTG_2.5": { "AA": { "raise": 100, "call": 0, "fold": 0 }, "AKs": { "raise": 100, "call": 0, "fold": 0 }, "AQs": { "raise": 50, "call": 50, "fold": 0 }, "AJs": { "raise": 100, "call": 0, "fold": 0 }, "ATs": { "raise": 100, "call": 0, "fold": 0 },"A9s": { "raise": 70, "call": 0, "fold": 30 }, "A8s": { "raise": 50, "call": 0,"fold": 50 },  "A7s": { "raise": 50, "call": 0,"fold": 50 }, "A6s": { "raise": 30, "call": 0,"fold": 70 }, "A5s": { "raise": 100, "call": 0, "fold": 0 }, "A4s": { "raise": 100, "call": 0, "fold": 0 }, "A3s": { "raise": 100, "call": 0, "fold": 0 }, "AKo": { "raise": 100, "call": 0, "fold": 0 }, "KK": { "raise": 100, "call": 0, "fold": 0 }, "KQs": { "raise": 100, "call": 0, "fold": 0 }, "KJs": { "raise": 100, "call": 0, "fold": 0 }, "KTs": { "raise": 100, "call": 0, "fold": 0 }, "K9s": { "raise": 30, "call": 0, "fold": 70 }, "K6s": { "raise": 30, "call": 0, "fold": 70 }, "K5s": { "raise": 40, "call": 0, "fold": 60 }, "AQo": { "raise": 100, "call": 0, "fold": 0 }, "KQo": { "raise": 100, "call": 0, "fold": 0 }, "QQ": { "raise": 100, "call": 0, "fold": 0 }, "QJs": { "raise": 100, "call": 0, "fold": 0 }, "QTs": { "raise": 100, "call": 0, "fold": 0 }, "AJo": { "raise": 40, "call": 0, "fold": 60 }, "JJ": { "raise": 50, "call": 50, "fold": 0 }, "JTs": { "raise": 20, "call": 0, "fold": 80 }, "TT": { "raise": 50, "call": 0, "fold": 50 }, "99": { "raise": 40, "call": 0, "fold": 60 }, "88": { "raise": 30, "call": 0, "fold": 70 }, "77": { "raise": 20, "call": 0, "fold": 80 }, "76s": { "raise": 10, "call": 0, "fold": 90 }, "66": { "raise": 10, "call": 0, "fold": 90 }, "65s": { "raise": 10, "call": 10, "fold": 80 }, "54s": { "raise": 5, "call": 5, "fold": 90 } },
+                                 "HJ_vs_UTG_2.5": { "AA": { "raise": 100, "call": 0, "fold": 0 }, "AKs": { "raise": 100, "call": 0, "fold": 0 }, "AQs": { "raise": 100, "call": 0, "fold": 0 }, "AJs": { "raise": 100, "call": 0, "fold": 0 }, "ATs": { "raise": 100, "call": 0, "fold": 0 }, "A9s": { "raise": 50, "call": 0, "fold": 50 }, "A8s": { "raise": 10, "call": 0, "fold": 90 }, "A7s": { "raise": 10, "call": 0,"fold": 90 }, "A6s": { "raise": 20, "call": 0,"fold": 80 }, "A5s": { "raise": 100, "call": 0, "fold": 0 }, "A4s": { "raise": 90, "call": 0, "fold": 10 }, "A3s": { "raise": 20, "call": 0, "fold": 80 },  "AKo": { "raise": 100, "call": 0, "fold": 0 }, "KK": { "raise": 100, "call": 0, "fold": 0 }, "KQs": { "raise": 100, "call": 0, "fold": 0 }, "KJs": { "raise": 100, "call": 0, "fold": 0 }, "KTs": { "raise": 40, "call": 0, "fold": 60 }, "K5s": { "raise": 30, "call": 0, "fold": 70 }, "AQo": { "raise": 100, "call": 0, "fold": 0 }, "KQo": { "raise": 80, "call": 0, "fold": 20 }, "QQ": { "raise": 100, "call": 0, "fold": 0 }, "JJ": { "raise": 100, "call": 0, "fold": 0 }, "TT": { "raise": 40, "call": 0, "fold": 60 }, "99": { "raise": 20, "call": 0, "fold": 80 }, "88": { "raise": 20, "call": 0, "fold": 80 }, "87s": { "raise": 5, "call": 0, "fold": 95 } ,"77": { "raise": 5, "call": 0, "fold": 95 }, "76s": { "raise": 10, "call": 0, "fold": 90 }, "66": { "raise": 10, "call": 0, "fold": 90 }, "65s": { "raise":20, "call": 0, "fold": 80 }, "54s": { "raise": 10, "call": 0, "fold": 90 }  } };
+        // ▼ 追加：レーキなし専用 2.5BB 3-Bet/ディフェンスレンジ ▼
+        const rangeData3BetNoRake = {
+            "BB_vs_BTN_NoRake": { "AA": { "raise": 100, "call": 0, "fold": 0 }, "AKs": { "raise": 100, "call": 0, "fold": 0 }, "AQs": { "raise": 100, "call": 0, "fold": 0 }, "AJs": { "raise": 74, "call": 26, "fold": 0 }, "ATs": { "raise": 0, "call": 100, "fold": 0 }, "A9s": { "raise": 0, "call": 100, "fold": 0 }, "A8s": { "raise": 0, "call": 100, "fold": 0 }, "A7s": { "raise": 0, "call": 100, "fold": 0 }, "A6s": { "raise": 0, "call": 100, "fold": 0 }, "A5s": { "raise": 0, "call": 100, "fold": 0 }, "A4s": { "raise": 0, "call": 100, "fold": 0 }, "A3s": { "raise": 0, "call": 100, "fold": 0 }, "A2s": { "raise": 0, "call": 100, "fold": 0 }, "AKo": { "raise": 100, "call": 0, "fold": 0 }, "KK": { "raise": 100, "call": 0, "fold": 0 }, "KQs": { "raise": 91, "call": 9, "fold": 0 }, "KJs": { "raise": 0, "call": 100, "fold": 0 }, "KTs": { "raise": 0, "call": 100, "fold": 0 }, "K9s": { "raise": 0, "call": 100, "fold": 0 }, "K8s": { "raise": 39, "call": 61, "fold": 0 },"K7s": { "raise": 35, "call": 65, "fold": 0 },"K6s": { "raise": 12, "call": 88, "fold": 10 }, "K5s": { "raise": 0, "call": 100, "fold": 0 }, "K4s": { "raise": 0, "call": 100, "fold": 0 }, "K3s": { "raise": 0, "call": 100, "fold": 0 }, "K2s": { "raise": 0, "call": 100, "fold": 0 }, "AQo": { "raise": 100, "call": 0, "fold": 0 }, "KQo": { "raise": 49, "call": 51, "fold": 0 }, "QQ": { "raise": 100, "call": 0, "fold": 0 }, "QJs": { "raise": 0, "call": 100, "fold": 0 }, "QTs": { "raise": 0, "call": 100, "fold": 0 }, "Q9s": { "raise": 31, "call": 69, "fold": 0 }, "Q8s": { "raise": 18, "call": 82, "fold": 0 }, "Q7s": { "raise": 0, "call": 100, "fold": 0 }, "Q6s": { "raise": 0, "call": 100, "fold": 0 }, "Q5s": { "raise": 0, "call": 100, "fold": 0 },  "Q4s": { "raise": 0, "call": 100, "fold": 0 },  "Q3s": { "raise": 0, "call": 100, "fold": 0 },  "Q2s": { "raise": 0, "call": 100, "fold": 0 }, "AJo": { "raise": 90, "call": 10, "fold": 0 }, "KJo": { "raise": 38, "call": 62, "fold": 0 }, "QJo": { "raise": 10, "call": 90, "fold": 0 }, "JJ": { "raise": 100, "call": 0, "fold": 0 }, "JTs": { "raise": 33, "call": 67, "fold": 0 }, "J9s": { "raise": 81, "call": 19, "fold": 0 }, "J8s": { "raise": 18, "call": 82, "fold": 0 }, "J7s": { "raise": 0, "call": 100, "fold": 0 }, "J6s": { "raise": 0, "call": 100, "fold": 0 }, "J5s": { "raise": 0, "call": 100, "fold": 0 }, "J4s": { "raise": 0, "call": 100, "fold": 0 }, "J3s": { "raise": 0, "call": 100, "fold": 0 }, "J2s": { "raise": 0, "call": 100, "fold": 0 }, "ATo": { "raise": 39, "call": 61, "fold": 0 }, "KTo": { "raise": 37, "call": 63, "fold": 0 }, "QTo": { "raise": 18, "call": 82, "fold": 0 }, "JTo": { "raise": 19, "call": 81, "fold": 0 }, "TT": { "raise": 100, "call": 0, "fold": 0 }, "T9s": { "raise": 100, "call": 0, "fold": 0 }, "T8s": { "raise": 85, "call": 15, "fold": 0}, "T7s": { "raise": 16, "call": 84, "fold": 0 }, "T6s": { "raise": 4, "call": 96, "fold": 0 }, "T5s": { "raise": 0, "call": 100, "fold": 0 }, "T4s": { "raise": 0, "call": 100, "fold": 0 }, "T3s": { "raise": 0, "call": 100, "fold": 0 }, "T2s": { "raise": 0, "call": 100, "fold": 0 }, "A9o": { "raise": 2, "call": 98, "fold": 0 }, "K9o": { "raise": 33, "call": 67, "fold": 0 }, "Q9o": { "raise": 21, "call": 79, "fold": 0 }, "J9o": { "raise": 2, "call": 98, "fold": 0 }, "T9o": { "raise": 15, "call": 85, "fold": 0 }, "99": { "raise": 100, "call": 0, "fold": 0 }, "98s": { "raise": 100, "call": 0, "fold": 0 }, "97s": { "raise": 0, "call": 100, "fold": 0 }, "96s": { "raise": 0, "call": 100, "fold": 0 }, "95s": { "raise": 0, "call": 100, "fold": 0 }, "94s": { "raise": 0, "call": 70, "fold": 30 }, "93s": { "raise": 0, "call": 49, "fold": 51 }, "A8o": { "raise": 36, "call": 64, "fold": 0 },  "K8o": { "raise": 12, "call": 88, "fold": 0 },  "Q8o": { "raise": 0, "call": 39, "fold": 61 },  "J8o": { "raise": 0, "call": 42, "fold": 58 }, "T8o": { "raise": 0, "call": 100, "fold": 0 }, "98o": { "raise": 0, "call": 100, "fold": 0 }, "88": { "raise": 91, "call": 9, "fold": 0 }, "87s": { "raise": 81, "call": 19, "fold": 0 }, "86s": { "raise": 0, "call": 100, "fold": 0 }, "85s": { "raise": 0, "call": 100, "fold": 0 }, "84s": { "raise": 0, "call": 100, "fold": 0 }, "A7o": { "raise": 50, "call": 50, "fold": 0 }, "K7o": { "raise": 0, "call": 92, "fold": 8 }, "87o": { "raise": 0, "call": 94, "fold": 6 }, "77": { "raise": 30, "call": 70, "fold": 0 }, "76s": { "raise": 42, "call": 58, "fold": 0 }, "75s": { "raise": 0, "call": 100, "fold": 0 }, "74s": { "raise": 0, "call": 100, "fold": 0 }, "73s": { "raise": 0, "call": 100, "fold": 0 }, "A6o": { "raise": 16, "call": 84, "fold": 0 }, "76o": { "raise": 0, "call": 48, "fold": 52 }, "66": { "raise": 16, "call": 84, "fold": 0 }, "65s": { "raise": 14, "call": 86, "fold": 0 }, "64s": { "raise": 0, "call": 100, "fold": 0 }, "63s": { "raise": 0, "call": 100, "fold": 0 }, "62s": { "raise": 0, "call": 100, "fold": 0 }, "A5o": { "raise": 53, "call": 47, "fold": 0 }, "65o": { "raise": 0, "call": 49, "fold": 51 }, "55": { "raise": 0, "call": 100, "fold": 0 }, "54s": { "raise": 9, "call": 91, "fold": 0 }, "53s": { "raise": 0, "call": 100, "fold": 0 }, "52s": { "raise": 0, "call": 100, "fold": 0 }, "A4o": { "raise": 27, "call": 73, "fold": 0 }, "44": { "raise": 0, "call": 100, "fold": 0 }, "43s": { "raise": 0, "call": 100, "fold": 0 }, "42s": { "raise": 0, "call": 100, "fold": 0 }, "A3o": { "raise": 20, "call": 80, "fold": 0 }, "33": { "raise": 0, "call": 100, "fold": 0 }, "32s": { "raise": 0, "call": 100, "fold": 0 }, "A2o": { "raise": 0, "call": 46, "fold": 54 }, "22": { "raise": 0, "call": 100, "fold": 0 } },
+            "BB_vs_UTG_NoRake": { "AA": { "raise": 100, "call": 0, "fold": 0 }, "AKs": { "raise": 100, "call": 0, "fold": 0 }, "AQs": { "raise": 3, "call": 97, "fold": 0 }, "AJs": { "raise": 0, "call": 100, "fold": 0 }, "ATs": { "raise": 43, "call": 57, "fold": 0 },"A9s": { "raise": 0, "call": 100, "fold": 0 },"A8s": { "raise": 0, "call": 100, "fold": 0 }, "A7s": { "raise": 29, "call": 71, "fold": 0 }, "A6s": { "raise": 28, "call": 72, "fold": 0 }, "A5s": { "raise": 59, "call": 41, "fold": 0 }, "A4s": { "raise": 28, "call": 72, "fold": 0 }, "A3s": { "raise": 19, "call": 81, "fold": 0 },  "A2s": { "raise": 12, "call": 88, "fold": 0 }, "AKo": { "raise": 97, "call": 3, "fold": 0 }, "KK": { "raise": 100, "call": 0, "fold": 0 }, "KQs": { "raise": 90, "call": 10, "fold": 0 }, "KJs": { "raise": 100, "call": 0, "fold": 0 }, "KTs": { "raise": 67, "call": 33, "fold": 0 }, "K9s": { "raise": 0, "call": 100, "fold": 0 },"K8s": { "raise": 0, "call": 100, "fold": 0 }, "K7s": { "raise": 0, "call": 100, "fold": 0 }, "K6s": { "raise": 25, "call": 75, "fold": 0 }, "K5s": { "raise": 4, "call": 96, "fold": 0 }, "K4s": { "raise": 3, "call": 97, "fold": 0 },  "K3s": { "raise": 0, "call": 100, "fold": 0 },  "K2s": { "raise": 0, "call": 100, "fold": 0 }, "AQo": { "raise": 56, "call": 44, "fold": 0 },"KQo": { "raise": 8, "call": 92, "fold": 0 }, "QQ": { "raise": 100, "call": 0, "fold": 0 }, "QJs": { "raise": 85, "call": 15, "fold": 0 }, "QTs": { "raise": 4, "call": 96, "fold": 0 }, "Q9s": { "raise": 0, "call": 100, "fold": 0 }, "Q8s": { "raise": 0, "call": 100, "fold": 0 }, "Q7s": { "raise": 0, "call": 100, "fold": 0 }, "Q6s": { "raise": 0, "call": 57, "fold": 43 }, "Q5s": { "raise": 0, "call": 56, "fold": 44 }, "Q4s": { "raise": 0, "call": 41, "fold": 59 }, "AJo": { "raise": 18, "call": 82, "fold": 0 }, "KJo": { "raise": 20, "call": 80, "fold": 0 }, "QJo": { "raise": 0, "call": 59, "fold": 41 }, "JJ": { "raise": 88, "call": 12, "fold": 0 }, "JTs": { "raise": 61, "call": 39, "fold": 0 }, "J9s": { "raise": 26, "call": 74, "fold": 0 }, "J8s": { "raise": 0, "call": 100, "fold": 0 }, "J7s": { "raise": 0, "call": 71, "fold": 29 }, "ATo": { "raise": 18, "call": 82, "fold": 0 }, "KTo": { "raise": 0, "call": 33, "fold": 67 }, "QTo": { "raise": 0, "call": 28, "fold": 72 }, "JTo": { "raise": 0, "call": 60, "fold": 40 }, "TT": { "raise": 29, "call": 71, "fold": 0 },  "T9s": { "raise": 9, "call": 91, "fold": 0 }, "T8s": { "raise": 20, "call": 80, "fold": 0 }, "T7s": { "raise": 0, "call": 100, "fold": 0 }, "T6s": { "raise": 0, "call": 25, "fold": 75 }, "99": { "raise": 0, "call": 100, "fold": 0 }, "98s": { "raise": 11, "call": 89, "fold": 0 }, "97s": { "raise": 0, "call": 100, "fold": 0 }, "96s": { "raise": 0, "call": 100, "fold": 0 }, "88": { "raise": 4, "call": 96, "fold": 0 }, "87s": { "raise": 33, "call": 67, "fold": 0 }, "86s": { "raise": 0, "call": 100, "fold": 0 }, "85s": { "raise": 0, "call": 100, "fold": 0 }, "77": { "raise": 0, "call": 100, "fold": 0 }, "76s": { "raise": 22, "call": 78, "fold": 0 }, "75s": { "raise": 0, "call": 100, "fold": 0 }, "74s": { "raise": 0, "call": 100, "fold": 0 }, "66": { "raise": 0, "call": 100, "fold": 0 }, "65s": { "raise": 36, "call": 64, "fold": 0 }, "64s": { "raise": 2, "call": 98, "fold": 0 }, "63s": { "raise": 0, "call": 76, "fold": 24 }, "55": { "raise": 0, "call": 100, "fold": 0 }, "54s": { "raise": 36, "call": 64, "fold": 0 }, "53s": { "raise": 0, "call": 100, "fold": 0 }, "52s": { "raise": 0, "call": 89, "fold": 11 }, "44": { "raise": 0, "call": 100, "fold": 0 }, "43s": { "raise": 0, "call": 100, "fold": 0 }, "42s": { "raise": 0, "call": 20, "fold": 80 }, "33": { "raise": 0, "call": 100, "fold": 0 }, "22": { "raise": 0, "call": 100, "fold": 0 } },
+            "SB_vs_BTN_NoRake": { "AA": { "raise": 100, "call": 0, "fold": 0 }, "AKs": { "raise": 100, "call": 0, "fold": 0 }, "AQs": { "raise": 100, "call": 0, "fold": 0 }, "AJs": { "raise": 73, "call": 27, "fold": 0 }, "ATs": { "raise": 0, "call": 100, "fold": 0 }, "A9s": { "raise": 12, "call": 88, "fold": 0 }, "A8s": { "raise": 60, "call": 40, "fold": 0 }, "A7s": { "raise": 75, "call": 25, "fold": 0 }, "A6s": { "raise": 62, "call": 38, "fold": 0 }, "A5s": { "raise": 71, "call": 29, "fold": 0 }, "A4s": { "raise": 61, "call": 39, "fold": 0 }, "A3s": { "raise": 74, "call": 26, "fold": 40 }, "A2s": { "raise": 23, "call": 76, "fold": 1 }, "AKo": { "raise": 100, "call": 0, "fold": 0 }, "KK": { "raise": 100, "call": 0, "fold": 0 }, "KQs": { "raise": 68, "call": 32, "fold": 0 }, "KJs": { "raise": 23, "call": 77, "fold": 0 }, "KTs": { "raise": 30, "call": 70, "fold": 0 }, "K9s": { "raise": 59, "call": 41, "fold": 0 }, "K8s": { "raise": 0, "call": 71, "fold": 29 }, "K7s": { "raise": 28, "call": 47, "fold": 25 }, "AQo": { "raise": 91, "call": 9, "fold": 0 }, "KQo": { "raise": 85, "call": 15, "fold": 0 }, "QQ": { "raise": 100, "call": 0, "fold": 0 }, "QJs": { "raise": 20, "call": 80, "fold": 0 }, "QTs": { "raise": 47, "call": 53, "fold": 0 }, "Q9s": { "raise": 69, "call": 31, "fold": 0 }, "Q8s": { "raise": 5, "call": 9, "fold": 86 }, "AJo": { "raise": 84, "call": 16, "fold": 0 }, "KJo": { "raise": 79, "call": 21, "fold": 0 }, "QJo": { "raise": 20, "call": 15, "fold": 65 }, "JJ": { "raise": 100, "call": 0, "fold": 0 }, "JTs": { "raise": 47, "call": 53, "fold": 0 }, "J9s": { "raise": 70, "call": 30, "fold": 0 }, "J8s": { "raise": 16, "call": 11, "fold": 73 }, "ATo": { "raise": 94, "call": 6, "fold": 0 }, "KTo": { "raise": 1, "call": 0, "fold": 99 }, "TT": { "raise": 100, "call": 0, "fold": 0 }, "T9s": { "raise": 77, "call": 23, "fold": 0 }, "T8s": { "raise": 71, "call": 29, "fold": 0 }, "99": { "raise": 100, "call": 0, "fold": 0 }, "98s": { "raise": 87, "call": 13, "fold": 0 }, "88": { "raise": 76, "call": 24, "fold": 0 }, "87s": { "raise": 55, "call": 37, "fold": 8 }, "77": { "raise": 36, "call": 64, "fold": 0 }, "76s": { "raise": 1, "call": 9, "fold": 90 }, "66": { "raise": 37, "call": 63, "fold": 0 }, "55": { "raise": 17, "call": 83, "fold": 0 }, "44": { "raise": 0, "call": 100, "fold": 0 }, "33": { "raise": 0, "call": 82, "fold": 18 }, "22": { "raise": 0, "call": 42, "fold": 58 }  },
+            "BTN_vs_UTG_NoRake": { "AA": { "raise": 100, "call": 0, "fold": 0 }, "AKs": { "raise": 100, "call": 0, "fold": 0 }, "AQs": { "raise": 0, "call": 100, "fold": 0 }, "AJs": { "raise": 0, "call": 100, "fold": 0 }, "ATs": { "raise": 7, "call": 93, "fold": 0 },"A9s": { "raise": 17, "call": 83, "fold": 0 }, "A8s": { "raise": 35, "call": 65,"fold": 0 },  "A7s": { "raise": 55, "call": 21,"fold": 24 }, "A6s": { "raise": 4, "call": 0,"fold": 96 }, "A5s": { "raise": 46, "call": 54, "fold": 0 }, "A4s": { "raise": 45, "call": 55, "fold": 0 }, "A3s": { "raise": 48, "call": 7, "fold": 45 }, "AKo": { "raise": 68, "call": 32, "fold": 0 }, "KK": { "raise": 100, "call": 0, "fold": 0 }, "KQs": { "raise": 0, "call": 100, "fold": 0 }, "KJs": { "raise": 30, "call": 70, "fold": 0 }, "KTs": { "raise": 36, "call": 64, "fold": 0 }, "K9s": { "raise": 50, "call": 50, "fold": 0 }, "K8s": { "raise": 27, "call": 0, "fold": 73}, "AQo": { "raise": 49, "call": 51, "fold": 0 }, "KQo": { "raise": 66, "call": 34, "fold": 0 }, "QQ": { "raise": 91, "call": 9, "fold": 0 }, "QJs": { "raise": 23, "call": 77, "fold": 0 }, "QTs": { "raise": 0, "call": 100, "fold": 0 }, "Q9s": { "raise": 8, "call": 0, "fold": 92 }, "AJo": { "raise": 47, "call": 26, "fold": 27 }, "KJo": { "raise": 11, "call": 0, "fold": 89 }, "JJ": { "raise": 65, "call": 35, "fold": 0 }, "JTs": { "raise": 19, "call": 81, "fold": 0 }, "J9s": { "raise": 29, "call": 56, "fold": 15 }, "ATo": { "raise": 13, "call": 0, "fold": 87 }, "TT": { "raise": 18, "call": 82, "fold": 0 }, "T9s": { "raise": 32, "call": 68, "fold": 0 }, "T8s": { "raise": 21, "call": 45, "fold": 34 }, "99": { "raise": 10, "call": 90, "fold": 60 }, "98s": { "raise": 4, "call": 52, "fold": 44 }, "88": { "raise": 9, "call": 91, "fold": 0 }, "87s": { "raise": 17, "call": 32, "fold": 51 }, "77": { "raise": 10, "call": 90, "fold": 80 }, "76s": { "raise": 19, "call": 40, "fold": 41 }, "66": { "raise": 9, "call": 91, "fold": 0 }, "65s": { "raise": 14, "call": 68, "fold": 18 }, "55": { "raise": 4, "call": 92, "fold": 4 }, "54s": { "raise": 7, "call": 62, "fold": 31 }, "44": { "raise": 0, "call": 53, "fold": 47 }, "33": { "raise": 0, "call": 60, "fold": 40 }, "22": { "raise": 0, "call": 38, "fold": 62 } },
+            "HJ_vs_UTG_NoRake": { "AA": { "raise": 100, "call": 0, "fold": 0 }, "AKs": { "raise": 100, "call": 0, "fold": 0 }, "AQs": { "raise": 25, "call": 75, "fold": 0 }, "AJs": { "raise": 43, "call": 57, "fold": 0 }, "ATs": { "raise": 61, "call": 39, "fold": 0 }, "A9s": { "raise": 61, "call": 27, "fold": 12 }, "A8s": { "raise": 30, "call": 0, "fold": 70 }, "A5s": { "raise": 72, "call": 28, "fold": 0 }, "A4s": { "raise": 39, "call": 12, "fold": 49 }, "AKo": { "raise": 67, "call": 33, "fold": 0 }, "KK": { "raise": 100, "call": 0, "fold": 0 }, "KQs": { "raise": 37, "call": 63, "fold": 0 }, "KJs": { "raise": 81, "call": 19, "fold": 0 }, "KTs": { "raise": 67, "call": 33, "fold": 0 }, "AQo": { "raise": 87, "call": 13, "fold": 0 }, "KQo": { "raise": 35, "call": 0, "fold": 65 }, "QQ": { "raise": 88, "call": 12, "fold": 0 }, "QJs": { "raise": 56, "call": 44, "fold": 0 }, "QTs": { "raise": 20, "call": 43, "fold": 37 }, "JJ": { "raise": 52, "call": 48, "fold": 0 }, "JTs": { "raise": 52, "call": 48, "fold": 0 }, "TT": { "raise": 58, "call": 42, "fold": 0 }, "T9s": { "raise": 11, "call": 16, "fold": 73 }, "99": { "raise": 44, "call": 56, "fold": 0 }, "88": { "raise": 41, "call": 59, "fold": 0 }, "87s": { "raise": 5, "call": 0, "fold": 95 } ,"77": { "raise": 33, "call": 56, "fold": 11 }, "76s": { "raise": 12, "call": 1, "fold": 87 }, "66": { "raise": 1, "call": 31, "fold": 68 }, "65s": { "raise":27, "call": 21, "fold": 62 }, "55": { "raise":0, "call": 14, "fold": 86 }, "54s": { "raise": 0, "call": 21, "fold": 79 }, "44": { "raise": 0, "call": 9, "fold": 91 }, "33": { "raise": 0, "call": 6, "fold": 94 }  } };
+        // ==========================================
+        // 2. State & Core Logic
+        // ==========================================
+        const ranks = ['A', 'K', 'Q', 'J', 'T', '9', '8', '7', '6', '5', '4', '3', '2'];
+        const suits = [
+            { symbol: '♠', color: 'suit-black', name: 's' }, { symbol: '♥', color: 'suit-red', name: 'h' },
+            { symbol: '♦', color: 'suit-red', name: 'd' }, { symbol: '♣', color: 'suit-black', name: 'c' }
+        ];
+
+        let stats = { correct: 0, total: 0 };
+        let currentHandNotation = "";
+        let currentScenarioType = "open"; 
+        let currentPosKey = "BTN";
+        let mistakes = JSON.parse(localStorage.getItem('poker_mistakes') || '[]');
+        let currentMistakeItem = null;
+
+        const posSelect = document.getElementById('position-select');
+        const scenarioSelect = document.getElementById('scenario-select');
+        const actionToYouText = document.getElementById('ui-action-to-you');
+
+        function toggleDataModal() {
+            const m = document.getElementById('data-modal');
+            m.classList.toggle('hidden');
+            document.getElementById('mistake-count-display').innerText = mistakes.length;
+        }
+
+        function copyMistakesTSV() {
+            if(mistakes.length === 0) return alert("エクスポートする間違えた問題がありません。");
+            let tsv = "Scenario\tPosition\tHand\n";
+            mistakes.forEach(m => tsv += `${m.scenario}\t${m.pos}\t${m.hand}\n`);
+            navigator.clipboard.writeText(tsv).then(() => alert("スプレッドシート用にコピーしました！\nスプレッドシートのA1セルを選択して貼り付け(Ctrl+V)してください。"));
+        }
+
+        function importMistakesTSV() {
+            const text = document.getElementById('import-tsv').value.trim();
+            if(!text) return;
+            const lines = text.split('\n');
+            let imported = 0;
+            
+            lines.forEach((line, i) => {
+                // ヘッダー行はスキップ
+                if(i === 0 && line.includes('Scenario')) return;
+                
+                const cols = line.split('\t');
+                let scenario, pos, hand, wrongAction;
+
+                // スプレッドシートからのコピー（5列：Timestamp, Scenario, Position, Hand, User Action）
+                if (cols.length >= 4) {
+                    scenario = cols[1]?.trim();
+                    pos = cols[2]?.trim();
+                    hand = cols[3]?.trim();
+                    wrongAction = cols[4]?.trim();
+                } 
+                // エクスポート機能からのコピー（3列：Scenario, Position, Hand）
+                else if (cols.length === 3) {
+                    scenario = cols[0]?.trim();
+                    pos = cols[1]?.trim();
+                    hand = cols[2]?.trim();
+                }
+
+                if (scenario && pos && hand) {
+                    // 重複チェック
+                    const existingIdx = mistakes.findIndex(m => m.scenario === scenario && m.pos === pos && m.hand === hand);
+                    if (existingIdx === -1) {
+                        mistakes.push({ scenario, pos, hand, wrongAction });
+                        imported++;
+                    } else if (wrongAction) {
+                        mistakes[existingIdx].wrongAction = wrongAction; // アクションを更新
+                        imported++;
+                    }
+                }
+            });
+
+            localStorage.setItem('poker_mistakes', JSON.stringify(mistakes));
+            alert(`${imported} 件のデータを復元（または更新）しました。`);
+            document.getElementById('import-tsv').value = "";
+            
+            // 表示を最新化
+            renderMistakeList();
+            document.getElementById('mistake-count-display').innerText = mistakes.length;
+            
+            toggleDataModal();
+        }
+
+        function clearMistakes() {
+            if(confirm("本当に間違えた問題リストをすべて削除しますか？")) {
+                mistakes = [];
+                localStorage.setItem('poker_mistakes', JSON.stringify(mistakes));
+                document.getElementById('mistake-count-display').innerText = 0;
+            }
+        }
+
+        function updatePositionDropdown() {
+            let type = scenarioSelect.value;
+            
+            if (type === 'mistakes') {
+                posSelect.innerHTML = `<option value="mistakes">From Mistake List</option>`;
+                actionToYouText.innerText = `Reviewing ${mistakes.length} mistakes`;
+                currentScenarioType = 'mistakes';
+                utton(true);
+                return;
+            }
+
+            if (type === 'random') {
+                const types = ['open', 'open_2_5', '3bet', '3bet_2_5'];
+                currentScenarioType = types[Math.floor(Math.random() * types.length)];
+            } else {
+                currentScenarioType = type;
+            }
+
+            posSelect.innerHTML = `<option value="random">🎲 Random Position</option>`;
+            let options = [];
+
+            if (currentScenarioType === 'open' || currentScenarioType === 'open_2_5') {
+                options = [{val: "UTG", text: "UTG"},
+                           {val: "HJ", text: "HJ"},
+                           {val: "CO", text: "CO"},
+                           {val: "BTN", text: "BTN"}];
+                actionToYouText.innerText = currentScenarioType === 'open_2_5' ? "Folded (2.5BB No-Rake)" : "Folded (RFI)";
+            } else if (currentScenarioType === '3bet') {
+                options = [{val: "HJ_vs_UTG", text: "HJ vs UTG 5BB"},
+                           {val: "BTN_vs_UTG", text: "BTN vs UTG 5BB"},
+                           {val: "SB_vs_BTN", text: "SB vs BTN 5BB"},
+                           {val: "BB_vs_BTN", text: "BB vs BTN 5BB"},
+                           {val: "BB_vs_UTG", text: "BB vs UTG 5BB"}];
+                actionToYouText.innerText = "Facing 5BB Open";
+            } else if (currentScenarioType === '3bet_2_5') {
+                options = [{val: "HJ_vs_UTG_2.5", text: "HJ vs UTG 2.5BB"},
+                           {val: "BTN_vs_UTG_2.5", text: "BTN vs UTG 2.5BB"},
+                           {val: "SB_vs_BTN_2.5", text: "SB vs BTN 2.5BB"},
+                           {val: "BB_vs_BTN_2.5", text: "BB vs BTN 2.5BB"},
+                           {val: "BB_vs_UTG_2.5", text: "BB vs UTG 2.5BB"}];
+                actionToYouText.innerText = "Facing 2.5BB Open";
+            }　else if (currentScenarioType === '3bet_norake') {
+                    options = [
+                        {val: "HJ_vs_UTG_NoRake", text: "HJ vs UTG (No-Rake)"},
+                        {val: "BTN_vs_UTG_NoRake", text: "BTN vs UTG (No-Rake)"},
+                        {val: "SB_vs_BTN_NoRake", text: "SB vs BTN (No-Rake)"},
+                        {val: "BB_vs_UTG_NoRake", text: "BB vs UTG (No-Rake)"},
+                        {val: "BB_vs_BTN_NoRake", text: "BB vs BTN (No-Rake)"}
+                    ];
+                }
+
+            options.forEach(opt => {
+                const isSelected = (opt.val === currentPosKey && type !== 'random') ? 'selected' : '';
+                posSelect.innerHTML += `<option value="${opt.val}" ${isSelected}>${opt.text}</option>`;
+            });
+
+            if (type === 'random' || posSelect.value === 'random') {
+                currentPosKey = options[Math.floor(Math.random() * options.length)].val;
+            } else {
+                currentPosKey = posSelect.value;
+            }
+            
+            updatePosAndActionUI();
+            toggleCallButton(currentScenarioType === '3bet_2_5' || currentScenarioType === '3bet_norake');
+        }
+
+        function toggleCallButton(show) {
+            const btnCall = document.getElementById('btn-call');
+            const controls = document.getElementById('ui-controls');
+            if (show) {
+                btnCall.style.display = 'block';
+                controls.className = "grid grid-cols-3 gap-2 mb-2";
+            } else {
+                btnCall.style.display = 'none';
+                controls.className = "grid grid-cols-2 gap-4 mb-2";
+            }
+        }
+
+        function getRandomHandNotation() {
+            const r1Idx = Math.floor(Math.random() * ranks.length);
+            const r2Idx = Math.floor(Math.random() * ranks.length);
+            let rank1 = ranks[Math.min(r1Idx, r2Idx)];
+            let rank2 = ranks[Math.max(r1Idx, r2Idx)];
+            if (rank1 === rank2) return rank1 + rank2; 
+            return rank1 + rank2 + (Math.random() > 0.5 ? 's' : 'o'); 
+        }
+
+        function generateCardObjects(notation) {
+            const isSuited = notation.endsWith('s');
+            let suit1 = suits[Math.floor(Math.random() * suits.length)];
+            let suit2 = isSuited ? suit1 : suits.filter(s => s.name !== suit1.name)[Math.floor(Math.random() * 3)];
+            return [{ rank: notation[0], suit: suit1 }, { rank: notation[1], suit: suit2 }];
+        }
+
+        function nextHand() {
+            document.getElementById('ui-feedback').classList.add('hidden');
+            document.getElementById('ui-controls').classList.remove('hidden');
+            document.getElementById('btn-next').classList.add('hidden');
+
+            // const prevMistakeUI = document.getElementById('ui-previous-mistake');
+            // if (prevMistakeUI) prevMistakeUI.classList.add('hidden');
+
+            if(scenarioSelect.value === 'mistakes') {
+                if(mistakes.length === 0) {
+                    alert("間違えた問題がありません！素晴らしい！");
+                    scenarioSelect.value = "random";
+                    updatePositionDropdown();
+                    nextHand();
+                    return;
+                }
+                const randomIdx = Math.floor(Math.random() * mistakes.length);
+                currentMistakeItem = mistakes[randomIdx];
+                currentScenarioType = currentMistakeItem.scenario;
+                currentPosKey = currentMistakeItem.pos;
+                currentHandNotation = currentMistakeItem.hand;
+                
+                let bbInfo = (currentScenarioType === '3bet_2_5' || currentScenarioType === '3bet_norake') ? "2.5BB" : "5BB";
+                toggleCallButton(currentScenarioType === '3bet_2_5' || currentScenarioType === '3bet_norake');
+
+            } else {
+                if(scenarioSelect.value === 'random' || posSelect.value === 'random') {
+                    updatePositionDropdown(); 
+                } else {
+                    currentPosKey = posSelect.value;
+                }
+                currentHandNotation = getRandomHandNotation();
+                currentMistakeItem = null;
+            }
+
+            updatePosAndActionUI();
+
+            document.getElementById('ui-cards-container').innerHTML = generateCardObjects(currentHandNotation).map(card => `
+                <div class="playing-card">
+                    <div class="card-top ${card.suit.color}"><span>${card.rank}</span><span class="suit-icon">${card.suit.symbol}</span></div>
+                    <div class="card-center ${card.suit.color}">${card.suit.symbol}</div>
+                    <div class="card-bottom ${card.suit.color}"><span>${card.rank}</span><span class="suit-icon">${card.suit.symbol}</span></div>
+                </div>`).join('');
+        }
+
+        // ▼ 追加: ポジションとアクション表示をコントロールする関数 ▼
+        function updatePosAndActionUI() {
+            // "BB_vs_BTN_2.5" のような文字列から、自分のポジション("BB")だけを抽出
+            let myPos = currentPosKey.split('_')[0];
+            document.getElementById('current-pos-label').innerText = myPos;
+
+            let scenarioToUse = currentScenarioType;
+            let posKeyToUse = currentPosKey;
+            
+            if (currentScenarioType === 'mistakes' && currentMistakeItem) {
+                scenarioToUse = currentMistakeItem.scenario;
+                posKeyToUse = currentMistakeItem.pos;
+            }
+
+            let actionText = "";
+            if (scenarioToUse === 'open') {
+                actionText = "Folded (RFI)";
+            } else if (scenarioToUse === '3bet') {
+                let villain = posKeyToUse.split('_')[2]; // "HJ_vs_UTG" -> "UTG"
+                actionText = `Facing ${villain} 5BB Open`;
+            } else if (scenarioToUse === '3bet_2_5') {
+                let villain = posKeyToUse.split('_')[2]; // "BB_vs_BTN_2.5" -> "BTN"
+                actionText = `Facing ${villain} 2.5BB Open`;
+            } else if (scenarioToUse === 'mistakes') {
+                actionText = `Reviewing mistakes`;
+            }
+            
+            document.getElementById('ui-action-to-you').innerText = actionText;
+        }
+
+        function getDataToUse() {
+            if (currentScenarioType === 'open') return rangeDataOpen;
+            if (currentScenarioType === 'open_2_5') return rangeDataOpen2_5;
+            if (currentScenarioType === '3bet') return rangeData3Bet;
+            if (currentScenarioType === '3bet_norake') return rangeData3BetNoRake;
+            return rangeData3Bet2_5;
+        }
+
+        // ▼ GASのウェブアプリURLをここに貼り付けます ▼
+        const GAS_WEBAPP_URL = "";
+
+        function handleAction(userAction) {
+            let dataToUse = getDataToUse();
+            let correctData = dataToUse[currentPosKey][currentHandNotation] || { raise: 0, call: 0, fold: 100 };
+            if(correctData.call === undefined) correctData.call = 0; 
+    
+            const isCorrect = correctData[userAction] > 0;
+            stats.total++;
+            if (isCorrect) stats.correct++;
+    
+            // ▼ 修正: ここが消えていました！ 間違えた時だけ記録する条件分岐 ▼
+            if (!isCorrect && scenarioSelect.value !== 'mistakes') {
+
+                if (typeof GAS_WEBAPP_URL !== 'undefined' && GAS_WEBAPP_URL) {
+                    let postData = {
+                        scenario: currentScenarioType,
+                        pos: currentPosKey,
+                        hand: currentHandNotation,
+                        userAction: userAction
+                    };
+                    let payload = "data=" + encodeURIComponent(JSON.stringify(postData));
+
+                    fetch(GAS_WEBAPP_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: payload
+                    }).catch(err => console.error("通信エラー:", err));
+                }
+
+                // ★ 既存のローカル保存処理 ★
+                const existingIdx = mistakes.findIndex(m => m.scenario === currentScenarioType && m.pos === currentPosKey && m.hand === currentHandNotation);
+                if (existingIdx === -1) {
+                    mistakes.push({ scenario: currentScenarioType, pos: currentPosKey, hand: currentHandNotation, wrongAction: userAction });
+                } else {
+                    mistakes[existingIdx].wrongAction = userAction; // 上書き更新
+                }
+                localStorage.setItem('poker_mistakes', JSON.stringify(mistakes));
+                
+            } else if (isCorrect && scenarioSelect.value === 'mistakes') {
+                // 復習モードで正解した場合はリストから消す
+                mistakes = mistakes.filter(m => !(m.scenario === currentMistakeItem.scenario && m.pos === currentMistakeItem.pos && m.hand === currentMistakeItem.hand));
+                localStorage.setItem('poker_mistakes', JSON.stringify(mistakes));
+            }
+
+            // Stats UI
+            document.getElementById('ui-score-correct').innerText = stats.correct;
+            document.getElementById('ui-score-total').innerText = stats.total;
+            document.getElementById('ui-score-percent').innerText = Math.round((stats.correct / stats.total) * 100);
+
+            // Toggle UI
+            document.getElementById('ui-controls').classList.add('hidden');
+            document.getElementById('btn-next').classList.remove('hidden');
+            
+            const feedbackEl = document.getElementById('ui-feedback');
+            feedbackEl.classList.remove('hidden');
+            
+            const titleEl = document.getElementById('feedback-title');
+            if (isCorrect) {
+                feedbackEl.style.borderColor = "#10b981";
+                feedbackEl.style.backgroundColor = "rgba(16, 185, 129, 0.1)";
+                titleEl.style.color = "#34d399";
+                titleEl.innerText = "Correct! 🎉";
+            } else {
+                feedbackEl.style.borderColor = "#ef4444";
+                feedbackEl.style.backgroundColor = "rgba(239, 68, 68, 0.1)";
+                titleEl.style.color = "#f87171";
+                titleEl.innerText = "Incorrect ❌";
+            }
+
+            // Animate Frequency Bar
+            const bR = document.getElementById('bar-raise'), bC = document.getElementById('bar-call'), bF = document.getElementById('bar-fold');
+            bR.style.width = '0%'; bC.style.width = '0%'; bF.style.width = '0%';
+            
+            setTimeout(() => {
+                bR.style.width = `${correctData.raise}%`; bR.innerText = correctData.raise > 0 ? `${correctData.raise}% R` : '';
+                bC.style.width = `${correctData.call}%`; bC.innerText = correctData.call > 0 ? `${correctData.call}% C` : '';
+                bF.style.width = `${correctData.fold}%`; bF.innerText = correctData.fold > 0 ? `${correctData.fold}% F` : '';
+            }, 50);
+
+            let actionType = currentScenarioType === 'open' ? 'Open' : (currentScenarioType === '3bet' ? '3-Bet' : 'Raise');
+            let message = `${currentHandNotation} is `;
+            if(correctData.raise > 0) message += `<span class="text-raise font-bold">${correctData.raise}% ${actionType}</span> `;
+            if(correctData.call > 0) message += `/ <span class="text-call font-bold">${correctData.call}% Call</span> `;
+            if(correctData.fold > 0) message += `/ <span style="color: #60a5fa;" class="font-bold">${correctData.fold}% Fold</span> `;
+            
+            let posLabel = currentPosKey.replace('_2.5', '').replace(/_/g, ' ');
+            document.getElementById('feedback-message').innerHTML = message + `<br><span class="text-xs text-slate-400">(${posLabel})</span>`;
+        }
+
+        // ==========================================
+        // 3. Grid Chart Renderer
+        // ==========================================
+
+
+        // ==========================================
+        // ▼ チャート画面独自の操作ロジック ▼
+        // ==========================================
+        let chartScenarioType = "open";
+        let chartPosKey = "UTG";
+        const chartScenarioSelect = document.getElementById('chart-scenario-select');
+        const chartPositionSelect = document.getElementById('chart-position-select');
+
+        function updateChartPositionDropdown() {
+            chartScenarioType = chartScenarioSelect.value;
+            chartPositionSelect.innerHTML = "";
+            let options = [];
+
+            if (chartScenarioType === 'open' || chartScenarioType === 'open_2_5') {
+                options = [{val: "UTG", text: "UTG"},
+                           {val: "HJ", text: "HJ"},
+                           {val: "CO", text: "CO"},
+                           {val: "BTN", text: "BTN"}];
+            } else if (chartScenarioType === '3bet') {
+                options = [{val: "HJ_vs_UTG", text: "HJ vs UTG 5BB"},
+                           {val: "BTN_vs_UTG", text: "BTN vs UTG 5BB"},
+                           {val: "SB_vs_BTN", text: "SB vs BTN 5BB"},
+                           {val: "BB_vs_BTN", text: "BB vs BTN 5BB"},
+                           {val: "BB_vs_UTG", text: "BB vs UTG 5BB"}];
+            } else if (chartScenarioType === '3bet_2_5') {
+                options = [{val: "HJ_vs_UTG_2.5", text: "HJ vs UTG 2.5BB"},
+                           {val: "BTN_vs_UTG_2.5", text: "BTN vs UTG 2.5BB"},
+                           {val: "SB_vs_BTN_2.5", text: "SB vs BTN 2.5BB"},
+                           {val: "BB_vs_BTN_2.5", text: "BB vs BTN 2.5BB"},
+                           {val: "BB_vs_UTG_2.5", text: "BB vs UTG 2.5BB"}];
+            } else if (currentScenarioType === '3bet_norake') {
+                options = [
+                    {val: "HJ_vs_UTG_NoRake", text: "HJ vs UTG (No-Rake)"},
+                    {val: "BTN_vs_UTG_NoRake", text: "BTN vs UTG (No-Rake)"},
+                    {val: "SB_vs_BTN_NoRake", text: "SB vs BTN (No-Rake)"},
+                    {val: "BB_vs_UTG_NoRake", text: "BB vs UTG (No-Rake)"},
+                    {val: "BB_vs_BTN_NoRake", text: "BB vs BTN (No-Rake)"}
+                ];
+            }
+
+            let found = options.find(o => o.val === chartPosKey);
+            if(!found) chartPosKey = options[0].val;
+
+            options.forEach(opt => {
+                const isSelected = (opt.val === chartPosKey) ? 'selected' : '';
+                chartPositionSelect.innerHTML += `<option value="${opt.val}" ${isSelected}>${opt.text}</option>`;
+            });
+            renderGrid();
+        }
+
+        function openChartForCurrentPos() {
+            if (currentScenarioType !== 'mistakes' && currentScenarioType !== 'random') {
+                chartScenarioSelect.value = currentScenarioType;
+                updateChartPositionDropdown();
+                chartPositionSelect.value = currentPosKey;
+                chartPosKey = currentPosKey;
+                renderGrid();
+            }
+            document.querySelectorAll('.tab-btn')[1].click(); 
+        }
+
+        chartScenarioSelect.addEventListener('change', updateChartPositionDropdown);
+        chartPositionSelect.addEventListener('change', () => {
+            chartPosKey = chartPositionSelect.value;
+            renderGrid();
+        });
+
+        // 既存の renderGrid() を以下に書き換え
+        function renderGrid() {
+            const grid = document.getElementById('range-grid');
+            if(!grid) return;
+            grid.innerHTML = '';
+            
+            let dataToUse;
+            if (chartScenarioType === 'open') dataToUse = rangeDataOpen;
+            else if (chartScenarioType === 'open_2_5') dataToUse = rangeDataOpen2_5;
+            else if (chartScenarioType === '3bet') dataToUse = rangeData3Bet;
+            else if (chartScenarioType === '3bet_norake') dataToUse = rangeData3BetNoRake;
+            else dataToUse = rangeData3Bet2_5;
+            
+            const dataSet = dataToUse[chartPosKey] || {};
+
+            for(let i=0; i<13; i++) {
+                for(let j=0; j<13; j++) {
+                    let handStr = "";
+                    if(i===j) handStr = ranks[i] + ranks[j];
+                    else if(i<j) handStr = ranks[i] + ranks[j] + 's';
+                    else handStr = ranks[j] + ranks[i] + 'o';
+
+                    let cellData = dataSet[handStr] || {raise: 0, call: 0, fold: 100};
+                    if(cellData.call === undefined) cellData.call = 0;
+                    
+                    let r = cellData.raise, c = cellData.call, f = cellData.fold;
+                    let bg = `linear-gradient(to right, #ff9a9e ${r}%, #a8e6cf ${r}% ${r+c}%, #3b82f6 ${r+c}% 100%)`;
+                    let textColor = f > 60 ? '#fff' : '#111';
+
+                    grid.innerHTML += `
+                        <div class="grid-cell" style="background: ${bg}; color: ${textColor};">
+                            ${handStr}
+                            <div class="tooltip">Raise: ${r}% | Call: ${c}% | Fold: ${f}%</div>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        // タブ切り替え制御
+        function switchTab(tabId, btnElement) {
+            document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(`${tabId}-section`).classList.add('active');
+            btnElement.classList.add('active');
+
+            if (tabId === 'chart') {
+                renderGrid(); // タブを開いた時に現在のレンジを描画
+            } else if (tabId === 'review') {
+                renderMistakeList(); // リストを描画
+            }
+        }
+
+        // 間違えた問題一覧の描画
+        function renderMistakeList() {
+            const tbody = document.getElementById('mistake-list-body');
+            tbody.innerHTML = '';
+            if (mistakes.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4" class="text-center py-6 text-slate-400">間違えた問題はありません🎉</td></tr>';
+                return;
+            }
+            mistakes.forEach(m => {
+                tbody.innerHTML += `<tr>
+                    <td class="text-xs">${m.scenario.replace('_', ' ')}</td>
+                    <td class="font-bold text-white">${m.pos.replace('_2.5','')}</td>
+                    <td class="text-blue-400 font-bold">${m.hand}</td>
+                    <td class="text-red-400 font-bold">${m.wrongAction ? m.wrongAction.toUpperCase() : '-'}</td>
+                </tr>`;
+            });
+        }
+
+        // レビュータブから復習モードを開始する
+        function startReviewQuiz() {
+            if(mistakes.length === 0) return alert("間違えた問題がありません！");
+            scenarioSelect.value = 'mistakes';
+            updatePositionDropdown();
+            updateChartPositionDropdown();
+            nextHand();
+            // クイズタブに戻る
+            document.querySelector('.tab-btn').click(); 
+        }
+
+        // Event Listeners
+        posSelect.addEventListener('change', () => { 
+            if(scenarioSelect.value !== 'random' && scenarioSelect.value !== 'mistakes') { 
+                currentPosKey = posSelect.value; 
+            }
+            nextHand(); 
+        });
+        scenarioSelect.addEventListener('change', () => { 
+            updatePositionDropdown(); 
+            nextHand(); 
+        });
+        
+
+        // ▼ 追加: 起動時にスプシから自動取得する機能 ▼
+        async function fetchMistakesFromCloud() {
+            if (typeof GAS_WEBAPP_URL !== 'undefined' && GAS_WEBAPP_URL) {
+                try {
+                    const response = await fetch(GAS_WEBAPP_URL);
+                    const data = await response.json();
+                    if(data && Array.isArray(data)) {
+                        mistakes = data;
+                        localStorage.setItem('poker_mistakes', JSON.stringify(mistakes));
+                        if (typeof renderMistakeList === 'function') renderMistakeList();
+                        console.log("スプシから間違えた問題を同期しました");
+                    }
+                } catch(e) {
+                    console.error("クラウド同期エラー:", e);
+                }
+            }
+        }
+
+        // ==========================================
+        // ▼ VS CPU モード独自の操作ロジック ▼
+        // ==========================================
+        
+        // カードのランクを数値化（AIの役判定用）
+        const rankToNum = { 'A':14, 'K':13, 'Q':12, 'J':11, 'T':10, '9':9, '8':8, '7':7, '6':6, '5':5, '4':4, '3':3, '2':2 };
+        // ▼ 追加: 2枚のカードオブジェクトから "AKs" "42o" などの文字列を取得する関数 ▼
+        function getHandNotationStr(c1, c2) {
+            const r1 = ranks.indexOf(c1.rank);
+            const r2 = ranks.indexOf(c2.rank);
+            // r1, r2 はインデックスが小さいほど強い (A=0, K=1...)
+            const highCard = r1 <= r2 ? c1 : c2;
+            const lowCard  = r1 <= r2 ? c2 : c1;
+            
+            if (highCard.rank === lowCard.rank) {
+                return highCard.rank + lowCard.rank; // ポケットペア
+            }
+            return highCard.rank + lowCard.rank + (highCard.suit.name === lowCard.suit.name ? 's' : 'o');
+        }
+        // ==========================================
+        // ▼ ポストフロップ分析エンジン ▼
+        // ==========================================
+        // ★ 追加：記録の初期化 ★
+            handRecord = {
+                // position: currentPosKey.split('_')[0], ← 削除（クイズタブの選択に依存してしまうため）
+                position: "BTN", // VS CPUモードは常に自分がBTN(IP)として記録する
+                isPFR: false, // 自分がオリジナルレイザーか
+                flop: { texture: null, action: null },
+                turn: { cardType: null, madeHand: null, action: null },
+                river: { cardType: null, madeHand: null, action: null },
+                lines: { doubleBarrel: false, tripleBarrel: false, checkRaise: false }
+            };
+
+        // フロップのテクスチャ判定
+        function getFlopTexture(b) {
+            let ranks = b.map(c => rankToNum[c.rank]).sort((x,y) => y-x);
+            let suits = b.map(c => c.suit.name);
+            
+            let suitCounts = {}; suits.forEach(s => suitCounts[s] = (suitCounts[s]||0)+1);
+            let maxSuit = Math.max(...Object.values(suitCounts));
+            let tone = maxSuit === 3 ? 'Monotone' : (maxSuit === 2 ? 'Two-tone' : 'Rainbow');
+
+            let connected = (ranks[0]-ranks[1]===1 || ranks[1]-ranks[2]===1) ? 'Connected' : 'Disconnected';
+            let paired = (ranks[0]===ranks[1] || ranks[1]===ranks[2]) ? 'Paired' : 'Unpaired';
+
+            let high = '';
+            if (ranks[0] === 14) {
+                high = ranks[1] >= 10 ? 'A-high (2nd T+)' : 'A-high (2nd 9-)';
+            } else if (ranks[0] >= 12) {
+                high = 'KQ-high';
+            } else {
+                high = 'J-high or lower';
+            }
+            return { tone, connected, paired, high };
+        }
+
+        // ターン・リバーで落ちたカードの性質判定
+        function getNewCardType(oldBoard, newCard) {
+            let oldRanks = oldBoard.map(c => rankToNum[c.rank]).sort((x,y)=>y-x);
+            let nRank = rankToNum[newCard.rank];
+            
+            let isOvercard = nRank > oldRanks[0];
+            let isPairing = oldRanks.includes(nRank);
+            
+            let allSuits = [...oldBoard, newCard].map(c => c.suit.name);
+            let suitCounts = {}; allSuits.forEach(s => suitCounts[s] = (suitCounts[s]||0)+1);
+            let isFlushComplete = Math.max(...Object.values(suitCounts)) >= 3 && suitCounts[newCard.suit.name] >= 3;
+
+            if (isOvercard) return "Overcard";
+            if (isPairing) return "Pairing Card";
+            if (isFlushComplete) return "Flush Completing Card";
+            return "Blank / Brick"; // ラグ
+        }
+
+        // 自分の完成役を簡易文字列化
+        function getMyHandStrengthStr(hand, board) {
+            let res = evaluateHand(hand, board); // 既存の判定関数を利用
+            if (res.category === 'monster') return "Flush/Straight";
+            if (res.category === 'value') return "Top Pair / Two Pair+";
+            if (res.category === 'marginal') return "Middle/Bottom Pair or A-high";
+            if (res.category === 'bluff') return "Draw";
+            return "No Made Hand";
+        }
+
+        let deck = [], board = [], heroHand = [], cpuHand = [];
+        let pot = 0, heroStack = 100, cpuStack = 100;
+        let heroInvested = 0, cpuInvested = 0; // そのストリートで出した額
+        let currentStreet = 0; // 0:Preflop, 1:Flop, 2:Turn, 3:River, 4:Showdown
+        let playerActed = { hero: false, cpu: false }; // アクション済かどうかのフラグ
+        let isHeroTurn = false;
+
+        function buildDeck() {
+            deck = [];
+            for (let r of ranks) {
+                for (let s of suits) {
+                    deck.push({ rank: r, suit: s });
+                }
+            }
+            // シャッフル
+            for (let i = deck.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [deck[i], deck[j]] = [deck[j], deck[i]];
+            }
+        }
+
+        function renderMiniCard(card) {
+            return `<div style="width:60px; height:85px; background-color:white; border-radius:0.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.2); position:relative; color:#111; user-select:none; flex-shrink: 0;">
+                        <div class="${card.suit.color}" style="position:absolute; top:4px; left:4px; display:flex; flex-direction:column; align-items:center; line-height:1; font-weight:900; font-size:16px;">
+                            <span>${card.rank}</span>
+                            <span style="font-size:12px;">${card.suit.symbol}</span>
+                        </div>
+                        <div class="${card.suit.color}" style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); font-size:28px; opacity:0.2;">
+                            ${card.suit.symbol}
+                        </div>
+                        <div class="${card.suit.color}" style="position:absolute; bottom:4px; right:4px; display:flex; flex-direction:column; align-items:center; line-height:1; font-weight:900; font-size:16px; transform:rotate(180deg);">
+                            <span>${card.rank}</span>
+                            <span style="font-size:12px;">${card.suit.symbol}</span>
+                        </div>
+                    </div>`;
+        }
+
+        function startVsGame() {
+            buildDeck();
+            heroHand = [deck.pop(), deck.pop()];
+            let validCpuHand = false;
+            while (!validCpuHand) {
+                let c1 = deck.pop();
+                let c2 = deck.pop();
+                let notation = getHandNotationStr(c1, c2);
+                let chart = rangeData3Bet2_5["BB_vs_BTN_2.5"][notation] || { raise: 0, call: 0, fold: 100 };
+                
+                if (chart.call > 0 || chart.raise > 0) {
+                    cpuHand = [c1, c2];
+                    validCpuHand = true;
+                } else {
+                    // レンジ外の場合はデッキに戻してシャッフルし直す
+                    deck.push(c1, c2);
+                    for (let i = deck.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [deck[i], deck[j]] = [deck[j], deck[i]];
+                    }
+                }
+            }
+            board = [];
+            
+            heroStack = 99.5; cpuStack = 99.0;
+            pot = 0; heroInvested = 0.5; cpuInvested = 1.0;
+            currentStreet = 0;
+            playerActed = { hero: false, cpu: false };
+            isHeroTurn = true;
+
+            // ★ 追加：記録の初期化 ★
+            handRecord = {
+                position: currentPosKey.split('_')[0],
+                isPFR: false, // 自分がオリジナルレイザーか
+                flop: { texture: null, action: null },
+                turn: { cardType: null, madeHand: null, action: null },
+                river: { cardType: null, madeHand: null, action: null },
+                lines: { doubleBarrel: false, tripleBarrel: false, checkRaise: false }
+            };
+
+            document.getElementById('play-controls').classList.remove('hidden');
+            document.getElementById('btn-play-start').classList.add('hidden');
+            document.querySelectorAll('#play-controls button').forEach(b => b.style.opacity = "1");
+            
+            setActionText('cpu', 'POSTS 1.0 BB', '#94a3b8');
+            setActionText('hero', 'POSTS 0.5 BB', '#94a3b8');
+
+            updatePlayUI();
+            updateButtonsUI();
+        }
+
+        function setActionText(who, text, color) {
+            let el = document.getElementById(`ui-${who}-action`);
+            el.innerText = text;
+            el.style.color = color;
+        }
+
+        function updatePlayUI() {
+            let displayPot = pot + heroInvested + cpuInvested;
+            document.getElementById('ui-pot-size').innerText = displayPot.toFixed(1) + " BB";
+            document.getElementById('ui-hero-stack').innerText = heroStack.toFixed(1) + " BB";
+            document.getElementById('ui-cpu-stack').innerText = cpuStack.toFixed(1) + " BB";
+            
+            document.getElementById('ui-hero-cards').innerHTML = heroHand.map(c => renderMiniCard(c)).join('');
+            
+            if (currentStreet >= 4) { // ショーダウンでCPUハンド公開
+                document.getElementById('ui-cpu-cards').innerHTML = cpuHand.map(c => renderMiniCard(c)).join('');
+            } else {
+                document.getElementById('ui-cpu-cards').innerHTML = `<div class="rounded" style="width:60px; height:85px; background:linear-gradient(135deg, #1e293b 25%, #334155 25%, #334155 50%, #1e293b 50%, #1e293b 75%, #334155 75%, #334155 100%); background-size: 20px 20px; border: 2px solid #475569;"></div><div class="rounded" style="width:60px; height:85px; background:linear-gradient(135deg, #1e293b 25%, #334155 25%, #334155 50%, #1e293b 50%, #1e293b 75%, #334155 75%, #334155 100%); background-size: 20px 20px; border: 2px solid #475569;"></div>`;
+            }
+            
+            document.getElementById('ui-board-cards').innerHTML = board.map(c => renderMiniCard(c)).join('');
+        }
+
+        // 状況に応じてボタンのテキストを「Check」や「Call 〇〇 BB」に変更する
+        function updateButtonsUI() {
+            const btnCall = document.getElementById('btn-play-call');
+            const btnRaise = document.getElementById('btn-play-raise');
+            let callAmount = cpuInvested - heroInvested;
+            
+            if (callAmount > 0) {
+                btnCall.innerText = `Call ${callAmount.toFixed(1)} BB`;
+                btnRaise.innerText = "Raise";
+            } else {
+                btnCall.innerText = "Check";
+                btnRaise.innerText = "Bet";
+            }
+        }
+
+        // ボードとハンドから「強さカテゴリ」を判定する簡易AIエンジン
+        function evaluateHand(hand, board) {
+            if (board.length === 0) return { category: 'marginal' }; // プリフロは適当に流す
+
+            let allCards = [...hand, ...board];
+            let ranksCount = {}, suitsCount = {};
+            let isFlushDraw = false, isBdFd = false;
+            let myHighCard = Math.max(rankToNum[hand[0].rank], rankToNum[hand[1].rank]);
+
+            allCards.forEach(c => {
+                let r = rankToNum[c.rank];
+                ranksCount[r] = (ranksCount[r] || 0) + 1;
+                suitsCount[c.suit.name] = (suitsCount[c.suit.name] || 0) + 1;
+            });
+
+            let pairs = Object.values(ranksCount).filter(v => v === 2).length;
+            let threeOfAKind = Object.values(ranksCount).some(v => v >= 3);
+            
+            let maxSuit = Math.max(...Object.values(suitsCount));
+            if (maxSuit >= 5) return { category: 'monster' }; // フラッシュ
+            if (maxSuit === 4 && hand.some(c => suitsCount[c.suit.name] === 4)) isFlushDraw = true; // 自分のカードを使ったFD
+            if (maxSuit === 3 && hand.some(c => suitsCount[c.suit.name] === 3)) isBdFd = true; // バックドアFD
+
+            if (threeOfAKind || pairs >= 2) return { category: 'value' }; // ツーペア・セット以上
+
+            let boardRanks = board.map(c => rankToNum[c.rank]).sort((a,b)=>b-a);
+            let topBoard = boardRanks[0];
+            let isTopPair = hand.some(c => rankToNum[c.rank] === topBoard);
+            let isMiddlePair = hand.some(c => rankToNum[c.rank] === boardRanks[1] || (boardRanks.length > 2 && rankToNum[c.rank] === boardRanks[2]));
+
+            if (isTopPair) return { category: 'value' }; // トップペアはバリュー
+            if (isMiddlePair) return { category: 'marginal' }; // ミドルはマージナル
+
+            if (myHighCard >= 12 && isBdFd) return { category: 'bluff' }; // Qハイ、Kハイ+BDFD はブラフ
+            if (isFlushDraw) return { category: 'bluff' }; // FDはブラフ
+
+            if (myHighCard === 14) return { category: 'marginal' }; // Aハイはキャッチ寄り
+            
+            return { category: 'trash' }; // それ以外はゴミ
+        }
+
+        // ★ handlePlayAction の中にアクション記録を追記 ★
+        function handlePlayAction(action) {
+            if (!isHeroTurn) return;
+
+            let amountToAdd = 0;
+            let actText = "";
+            let actColor = "#f87171";
+
+            if (action === 'fold') {
+                setActionText('hero', 'FOLDS', '#60a5fa');
+                recordHeroAction("FOLD"); // ★ 記録
+                endVsGame("CPU WINS");
+                return;
+            } else if (action === 'call') {
+                if (cpuInvested > heroInvested) { actText = "CALL"; actColor = "#34d399"; }
+                else { actText = "CHECKS"; actColor = "#34d399"; }
+                amountToAdd = cpuInvested - heroInvested;
+                recordHeroAction(actText); // ★ 記録
+            } else if (action === 'raise') {
+                let raiseSize = currentStreet === 0 ? 2.5 : Math.max((pot + heroInvested + cpuInvested) / 2, 1);
+                if (currentStreet === 0 && heroInvested === 0.5) amountToAdd = 2.0; 
+                else amountToAdd = (cpuInvested - heroInvested) + raiseSize;
+                actText = (cpuInvested > 0 || currentStreet === 0) ? "RAISE" : "BET";
+                
+                if (currentStreet === 0) handRecord.isPFR = true; // プリフロでレイズしたらPFR
+                
+                // ★ チェックレイズ・バレル判定 ★
+                if (currentStreet > 0 && cpuInvested > heroInvested && playerActed.hero === false && handRecord.position === 'BB') {
+                    handRecord.lines.checkRaise = true; // OOPでチェックせずにいきなりレイズ＝ドンクかチェックレイズ
+                }
+                recordHeroAction(actText); // ★ 記録
+            }
+
+            heroStack -= amountToAdd;
+            heroInvested += amountToAdd;
+            playerActed.hero = true;
+            
+            setActionText('hero', actText, actColor);
+            updatePlayUI();
+            checkStreetEndOrCpuTurn();
+        }
+
+        function checkStreetEndOrCpuTurn() {
+            // お互いに行動済み ＆ 出した額が同じならストリート終了
+            if (playerActed.hero && playerActed.cpu && heroInvested === cpuInvested) {
+                setTimeout(advanceStreet, 1000); // 1秒間アクション結果を見せてからカードを配る
+            } else {
+                isHeroTurn = false;
+                document.querySelectorAll('#play-controls button').forEach(b => b.style.opacity = "0.5");
+                setActionText('cpu', 'Thinking...', '#94a3b8');
+                setTimeout(executeCpuTurn, 1200); // CPUの思考時間
+            }
+        }
+
+        function executeCpuTurn() {
+            let cpuAct = "CHECKS";
+            let amountToAdd = 0;
+
+            // ▼ 追加: プリフロップ(currentStreet === 0)の場合はレンジ表通りにプレイする ▼
+            if (currentStreet === 0) {
+                let notation = getHandNotationStr(cpuHand[0], cpuHand[1]);
+                let chart = rangeData3Bet2_5["BB_vs_BTN_2.5"][notation];
+                
+                // コールとレイズの合計確率からランダムに決定
+                let totalDefend = chart.raise + chart.call;
+                let rand = Math.random() * totalDefend;
+                
+                if (chart.raise > 0 && rand < chart.raise) {
+                    cpuAct = "RAISE";
+                } else {
+                    cpuAct = "CALL";
+                }
+            } 
+            // ▼ 既存: ポストフロップのAIロジック ▼
+            else {
+                let evalResult = evaluateHand(cpuHand, board);
+                let cat = evalResult.category;
+                let rand = Math.random() * 100;
+                let facingBet = (heroInvested > cpuInvested); // プレイヤーにベットされているか
+
+                if (facingBet) {
+                    if (cat === 'value' || cat === 'monster') {
+                        if (rand < 50) cpuAct = "RAISE"; else cpuAct = "CALL";
+                    } else if (cat === 'bluff') { // ドロー系
+                        if (currentStreet === 1) {
+                            if (rand < 30) cpuAct = "RAISE"; else cpuAct = "CALL";
+                        } else {
+                            if (rand < 30) cpuAct = "RAISE"; else if (rand < 60) cpuAct = "CALL"; else cpuAct = "FOLD";
+                        }
+                    } else if (cat === 'marginal') { // ペア系
+                        // ▼ ワンペア以上は100%コールかレイズ ▼
+                        if (rand < 10) cpuAct = "RAISE"; else cpuAct = "CALL";
+                    } else {
+                        // ▼ 役なしの場合、オーバーカードか判定 ▼
+                        let boardMaxRank = Math.max(...board.map(c => rankToNum[c.rank]));
+                        let hasOvercard = (rankToNum[cpuHand[0].rank] > boardMaxRank || rankToNum[cpuHand[1].rank] > boardMaxRank);
+
+                        if (hasOvercard) {
+                            // オーバーカードがある場合は高確率でコール
+                            if (rand < 10) cpuAct = "RAISE"; 
+                            else if (rand < 80) cpuAct = "CALL"; 
+                            else cpuAct = "FOLD";
+                        } else {
+                            // それ以外は基本的にフォールド
+                            if (rand < 5) cpuAct = "RAISE";
+                            else if (rand < 15) cpuAct = "CALL";
+                            else cpuAct = "FOLD";
+                        }
+                    }
+                } else {
+                    if (cat === 'value' || cat === 'monster') {
+                        if (rand < 80) cpuAct = "BET"; else cpuAct = "CHECKS";
+                    } else if (cat === 'bluff') {
+                        if (rand < 60) cpuAct = "BET"; else cpuAct = "CHECKS";
+                    } else if (cat === 'marginal') {
+                        if (rand < 20) cpuAct = "BET"; else cpuAct = "CHECKS";
+                    } else {
+                        if (rand < 10) cpuAct = "BET"; else cpuAct = "CHECKS";
+                    }
+                }
+            }
+
+            let actColor = "#f87171";
+            if (cpuAct === 'FOLD') {
+                setActionText('cpu', 'FOLDS', '#60a5fa');
+                endVsGame("YOU WIN!");
+                return;
+            } else if (cpuAct === 'CALL' || cpuAct === 'CHECKS') {
+                actColor = "#34d399";
+                if(cpuAct === 'CALL') amountToAdd = heroInvested - cpuInvested;
+            } else if (cpuAct === 'BET' || cpuAct === 'RAISE') {
+                let raiseSize = currentStreet === 0 ? 7.5 : Math.max((pot + heroInvested + cpuInvested) / 2, 1);
+                if (currentStreet === 0 && cpuInvested === 1.0) amountToAdd = 6.5; // プリフロの3bet (7.5BB)
+                else amountToAdd = (heroInvested - cpuInvested) + raiseSize;
+            }
+
+            cpuStack -= amountToAdd;
+            cpuInvested += amountToAdd;
+            playerActed.cpu = true;
+            
+            setActionText('cpu', cpuAct, actColor);
+            updatePlayUI();
+
+            // CPUの行動後、ストリート終了かプレイヤーのターンに戻るか判定
+            if (playerActed.hero && playerActed.cpu && heroInvested === cpuInvested) {
+                setTimeout(advanceStreet, 1200);
+            } else {
+                isHeroTurn = true;
+                document.querySelectorAll('#play-controls button').forEach(b => b.style.opacity = "1");
+                updateButtonsUI();
+            }
+        }
+
+
+        // 自分が行動した内容を変数にメモする関数
+        function recordHeroAction(act) {
+            if (currentStreet === 1 && !handRecord.flop.action) handRecord.flop.action = act;
+            if (currentStreet === 2 && !handRecord.turn.action) handRecord.turn.action = act;
+            if (currentStreet === 3 && !handRecord.river.action) handRecord.river.action = act;
+        }
+
+        // ★ advanceStreet にボード評価を追記 ★
+        function advanceStreet() {
+            pot += heroInvested + cpuInvested;
+            heroInvested = 0; cpuInvested = 0;
+            playerActed = { hero: false, cpu: false };
+            
+            currentStreet++;
+            if (currentStreet === 1) {
+                board.push(deck.pop(), deck.pop(), deck.pop()); // フロップ
+                handRecord.flop.texture = getFlopTexture(board); // ★ テクスチャ記録
+            } else if (currentStreet === 2) {
+                let newCard = deck.pop();
+                handRecord.turn.cardType = getNewCardType(board, newCard); // ★ カード種別記録
+                board.push(newCard);
+                handRecord.turn.madeHand = getMyHandStrengthStr(heroHand, board); // ★ 役記録
+                // ダブルバレル判定
+                if (handRecord.flop.action === "BET" || handRecord.flop.action === "RAISE") handRecord.lines.doubleBarrel = true;
+            } else if (currentStreet === 3) {
+                let newCard = deck.pop();
+                handRecord.river.cardType = getNewCardType(board, newCard);
+                board.push(newCard);
+                handRecord.river.madeHand = getMyHandStrengthStr(heroHand, board);
+                // トリプルバレル判定
+                if (handRecord.lines.doubleBarrel && (handRecord.turn.action === "BET" || handRecord.turn.action === "RAISE")) handRecord.lines.tripleBarrel = true;
+            } else if (currentStreet >= 4) {
+                endVsGame("SHOWDOWN");
+                return;
+            }
+
+            updatePlayUI();
+
+            if (currentStreet > 0) {
+                isHeroTurn = false;
+                document.querySelectorAll('#play-controls button').forEach(b => b.style.opacity = "0.5");
+                setActionText('hero', '', '#111'); 
+                setActionText('cpu', 'Thinking...', '#94a3b8');
+                setTimeout(executeCpuTurn, 1500); 
+            }
+        }
+
+        // ★ endVsGame をスプシ送信仕様に書き換え ★
+        function endVsGame(reason) {
+            currentStreet = 4; 
+            updatePlayUI();
+            document.getElementById('play-controls').classList.add('hidden');
+            
+            const btnStart = document.getElementById('btn-play-start');
+            btnStart.classList.remove('hidden');
+            btnStart.innerText = "Next Game";
+            
+            if(reason) {
+                let el = document.getElementById('ui-hero-action');
+                el.innerText = reason;
+                el.style.color = "#fbbf24"; 
+            }
+
+            // === スプレッドシートへ送信 ===
+            if (handRecord.flop.texture !== null && typeof GAS_WEBAPP_URL !== 'undefined') {
+                let t = handRecord.flop.texture;
+                handRecord.flopTextureStr = `${t.high}, ${t.tone}, ${t.paired}, ${t.connected}`;
+                handRecord.type = "postflop"; // ポストフロップデータとしての目印
+                
+                let payload = "data=" + encodeURIComponent(JSON.stringify(handRecord));
+                fetch(GAS_WEBAPP_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: payload
+                }).then(() => console.log("PostFlop Stats sent to GAS"));
+            }
+        }
+
+        // 取得した生データを保持しておくグローバル変数
+        let rawStatsData = [];
+
+        // ▼ スプシからデータを取得して保持する関数 ▼
+        async function fetchStatsFromCloud() {
+            if (typeof GAS_WEBAPP_URL !== 'undefined' && GAS_WEBAPP_URL) {
+                try {
+                    // URLの末尾にタイムスタンプ(&t=...)を追加してキャッシュを回避する
+                    const response = await fetch(GAS_WEBAPP_URL + "?action=getStats&t=" + new Date().getTime());
+                    rawStatsData = await response.json();
+                    renderStatsTable(); // 取得後に描画
+                } catch(e) {
+                    console.error("Stats同期エラー:", e);
+                }
+            }
+        }
+
+        // ▼ プルダウンの条件に合わせて集計し、テーブルを描画する関数 ▼
+        function renderStatsTable() {
+            const tbody = document.getElementById('stats-list-body');
+            tbody.innerHTML = '';
+            
+            if(rawStatsData.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-6 text-slate-400">まだプレイデータがありません</td></tr>';
+                return;
+            }
+
+            const streetFilter = document.getElementById('stats-street-select').value;
+            const posFilter = document.getElementById('stats-pos-select').value;
+
+            const summary = {};
+
+            // ▼ 追加: Flopの場合はすべての特徴項目をあらかじめセットしておく ▼
+            if (streetFilter === "Flop") {
+                const allFlopFeatures = [
+                    "A-high (2nd T+)", "A-high (2nd 9-)", "KQ-high", "J-high or lower",
+                    "Monotone", "Two-tone", "Rainbow",
+                    "Paired", "Unpaired",
+                    "Connected", "Disconnected"
+                ];
+                allFlopFeatures.forEach(f => {
+                    summary[f] = { total: 0, CHECK: 0, CALL: 0, RAISE: 0, FOLD: 0 };
+                });
+            }
+
+            // 表記揺れを吸収
+            const normalizeAct = (act) => {
+                if (!act || act === "-") return "-";
+                act = act.toUpperCase();
+                if (act.includes("CHECK")) return "CHECK";
+                if (act.includes("CALL")) return "CALL";
+                if (act.includes("BET") || act.includes("RAISE")) return "RAISE";
+                if (act.includes("FOLD")) return "FOLD";
+                return act;
+            };
+
+            rawStatsData.forEach(d => {
+                // IP / OOP の判定
+                let ip_oop = (d.pos === "BTN" || d.pos === "CO" || d.pos === "HJ") ? "IP" : "OOP";
+                if (ip_oop !== posFilter) return; // 選択されたポジション以外は除外
+
+                let act = "-";
+                let features = [];
+
+                if (streetFilter === "Flop" && d.flopBoard && d.flopBoard !== "-") {
+                    act = normalizeAct(d.flopAct);
+                    // ボード文字列（"KQ-high, Rainbow..."）をカンマで区切って配列にする
+                    features = d.flopBoard.split(',').map(s => s.trim());
+                } else if (streetFilter === "Turn" && d.turnCard && d.turnCard !== "-") {
+                    act = normalizeAct(d.turnAct);
+                    features = [d.turnCard]; // ターンのカード種類
+                } else if (streetFilter === "River" && d.riverCard && d.riverCard !== "-") {
+                    act = normalizeAct(d.riverAct);
+                    features = [d.riverCard]; // リバーのカード種類
+                }
+
+                if (act !== "-") {
+                    // 「Rainbow」「Unpaired」など個別の特徴ごとにアクションをカウントする
+                    features.forEach(feature => {
+                        if (!summary[feature]) summary[feature] = { total: 0, CHECK: 0, CALL: 0, RAISE: 0, FOLD: 0 };
+                        if (summary[feature][act] !== undefined) {
+                            summary[feature][act]++;
+                            summary[feature].total++;
+                        }
+                    });
+                }
+            });
+
+            const keys = Object.keys(summary);
+            if(keys.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-6 text-slate-400">該当する条件のデータがありません</td></tr>';
+                return;
+            }
+
+            // 集計結果を描画
+            keys.sort().forEach(key => {
+                let s = summary[key];
+                // if (s.total === 0) return;
+                
+                // ▼ 修正: s.total が0より大きい場合のみ計算し、0の場合は "0%" を返すように変更 ▼
+                let getPct = (count) => s.total > 0 ? Math.round((count / s.total) * 100) + "%" : "0%";
+
+                tbody.innerHTML += `<tr>
+                    <td class="text-xs font-bold text-white">${key}</td>
+                    <td class="text-sm font-bold text-slate-300">${getPct(s.CHECK)}</td>
+                    <td class="text-sm font-bold text-blue-400">${getPct(s.CALL)}</td>
+                    <td class="text-sm font-bold text-emerald-400">${getPct(s.RAISE)}</td>
+                    <td class="text-sm font-bold text-red-400">${getPct(s.FOLD)}</td>
+                    <td class="text-xs text-slate-500">${s.total} 回</td>
+                </tr>`;
+            });
+        }
+
+        // ▼ switchTab関数にStats取得処理を追加 ▼
+        // (既存の switchTab 関数内の if分岐に書き足します)
+        function switchTab(tabId, btnElement) {
+            document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            
+            document.getElementById(`${tabId}-section`).classList.add('active');
+            btnElement.classList.add('active');
+
+            if (tabId === 'chart') {
+                renderGrid();
+            } else if (tabId === 'review') {
+                renderMistakeList();
+            } else if (tabId === 'stats') {
+                // タブを開いた時に最新のデータを取得
+                fetchStatsFromCloud();
+            }
+        }
+
+        window.onload = function() {
+            updatePositionDropdown();
+            if (typeof updateChartPositionDropdown === 'function') updateChartPositionDropdown();
+            nextHand();
+            fetchMistakesFromCloud(); // アプリを開いた時に自動で読み込む
+        };
+    </script>
+</body>
+</html>
